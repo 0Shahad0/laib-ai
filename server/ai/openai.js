@@ -15,16 +15,26 @@ export async function createOpenAIResponse({
   instructions,
   input,
   maxOutputTokens = 1800,
+  jsonOutput = false,
   env = process.env,
 }) {
   const apiKey = env.OPENAI_API_KEY;
   const model = env.OPENAI_MODEL || DEFAULT_MODEL;
 
-  if (!apiKey) {
-    throw new Error("OPENAI_API_KEY_MISSING");
-  }
+  if (!apiKey) throw new Error("OPENAI_API_KEY_MISSING");
 
   let response;
+  const payload = {
+    model,
+    instructions,
+    input,
+    max_output_tokens: maxOutputTokens,
+    store: false,
+  };
+
+  if (jsonOutput) {
+    payload.text = { format: { type: "json_object" } };
+  }
 
   try {
     response = await fetch(API_URL, {
@@ -33,13 +43,7 @@ export async function createOpenAIResponse({
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({
-        model,
-        instructions,
-        input,
-        max_output_tokens: maxOutputTokens,
-        store: false,
-      }),
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(45000),
     });
   } catch (error) {
@@ -53,32 +57,24 @@ export async function createOpenAIResponse({
     const code = failure.error?.code || failure.error?.type || "unknown";
     console.warn("[laib-openai] request failed:", status, code);
 
-    if (status === 429) {
-      throw new Error("AI_RATE_LIMITED");
-    }
-
-    if (status === 401 || status === 403) {
-      throw new Error("AI_CONFIGURATION_ERROR");
-    }
-
+    if (status === 429) throw new Error("AI_RATE_LIMITED");
+    if (status === 401 || status === 403) throw new Error("AI_CONFIGURATION_ERROR");
     throw new Error("AI_SERVICE_UNAVAILABLE");
   }
 
   const data = await response.json();
   const text = extractOutputText(data);
-
-  if (!text) {
-    throw new Error("AI_EMPTY_RESPONSE");
-  }
+  if (!text) throw new Error("AI_EMPTY_RESPONSE");
 
   return { text, model };
 }
 
 export async function generateAIResponse(prompt, env = process.env) {
   return createOpenAIResponse({
-    instructions: "You generate valid, useful content for the LA'IB learning and play platform. Follow the user's task exactly.",
+    instructions: "You generate valid, useful content for the LA'IB learning and play platform. Follow the user's task exactly. Return a JSON object only.",
     input: prompt,
     maxOutputTokens: 2400,
+    jsonOutput: true,
     env,
   });
 }
@@ -100,5 +96,10 @@ export async function generateOpenAIChatResponse({
 }
 
 export async function testOpenAIConnection(env = process.env) {
-  return generateAIResponse("Reply with exactly: LAIB AI CONNECTED", env);
+  return createOpenAIResponse({
+    instructions: "Reply with exactly the requested text.",
+    input: "Reply with exactly: LAIB AI CONNECTED",
+    maxOutputTokens: 40,
+    env,
+  });
 }
