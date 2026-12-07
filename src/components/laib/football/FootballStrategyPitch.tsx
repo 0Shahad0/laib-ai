@@ -37,6 +37,7 @@ export function FootballStrategyPitch({
   const [stageIndex, setStageIndex] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [solvedStages, setSolvedStages] = useState<Record<string, boolean>>({});
+  const [failedAttempts, setFailedAttempts] = useState<Record<string, boolean>>({});
   const [finished, setFinished] = useState(false);
 
   const scenario = scenarios[stageIndex] ?? scenarios[0]!;
@@ -44,13 +45,17 @@ export function FootballStrategyPitch({
     (opt) => opt.id === selectedOptionId,
   );
 
-  const solvedCount = Object.values(solvedStages).filter(Boolean).length;useAssistantContext('football',{stage:stageIndex+1,total:scenarios.length,category:scenario?.category||'',status:finished?'finished':solvedStages[scenario.id]?'solved':selectedOption?'retry':'playing',solvedCount});
+  const solvedCount = Object.values(solvedStages).filter(Boolean).length;
+  const firstTrySolvedCount = scenarios.filter((item) => solvedStages[item.id] && !failedAttempts[item.id]).length;
+  useAssistantContext('football',{stage:stageIndex+1,total:scenarios.length,category:scenario?.category||'',status:finished?'finished':solvedStages[scenario.id]?'solved':selectedOption?'retry':'playing',solvedCount,firstTrySolvedCount});
 
   const handleSelectOption = (option: TacticalOption) => {
     if (solvedStages[scenario.id]) return;
     setSelectedOptionId(option.id);
     if (option.isCorrect) {
       setSolvedStages((prev) => ({ ...prev, [scenario.id]: true }));
+    } else {
+      setFailedAttempts((prev) => ({ ...prev, [scenario.id]: true }));
     }
   };
 
@@ -61,7 +66,7 @@ export function FootballStrategyPitch({
       setSelectedOptionId(null);
     } else {
       setFinished(true);
-      onComplete?.(solvedCount, scenarios.length);
+      onComplete?.(firstTrySolvedCount, scenarios.length);
     }
   };
 
@@ -70,6 +75,7 @@ export function FootballStrategyPitch({
     setStageIndex(0);
     setSelectedOptionId(null);
     setSolvedStages({});
+    setFailedAttempts({});
     setFinished(false);
   };
 
@@ -84,7 +90,7 @@ export function FootballStrategyPitch({
           قراءة ميدانية ذكية عبر {scenarios.length} مواقف كروية مختلفة.
         </p>
         <div className="mt-5 font-display text-4xl font-bold text-move">
-          {solvedCount * 10} نقطة
+          {firstTrySolvedCount * 10} نقطة
         </div>
         <button
           type="button"
@@ -356,7 +362,7 @@ export function FootballStrategyPitch({
               ) : (
                 <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
               )}
-              <p className="text-sm font-medium text-foreground">{selectedOption.feedback}</p>
+              <div><p className="text-sm font-medium text-foreground">{selectedOption.feedback}</p>{selectedOption.isCorrect && failedAttempts[scenario.id] && <p className="mt-2 text-xs font-semibold text-destructive">إجابة صحيحة، لكن سبق أن أخطأت في هذا السيناريو؛ لذلك لن تُحتسب نقاطه.</p>}{selectedOption.isCorrect && !failedAttempts[scenario.id] && <p className="mt-2 text-xs font-semibold text-move">إجابة صحيحة من أول محاولة! ستُحتسب 10 نقاط.</p>}</div>
             </div>
 
             {selectedOption.isCorrect ? (
