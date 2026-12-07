@@ -79,11 +79,11 @@ export async function createOpenAIResponse({
   return { text, model };
 }
 
-export async function generateAIResponse(prompt, env = process.env) {
+export async function generateAIResponse(prompt, env = process.env, { maxOutputTokens = 4000 } = {}) {
   return createOpenAIResponse({
     instructions: "You generate valid, useful content for the LA'IB learning and play platform. Follow the user's task exactly. Return a JSON object only.",
     input: prompt,
-    maxOutputTokens: 4000,
+    maxOutputTokens,
     jsonOutput: true,
     env,
   });
