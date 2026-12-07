@@ -63,6 +63,9 @@ export function ClassroomScreen() {
               <button type="button" aria-pressed={subject === 'history'} className={subject === 'history' ? 'selected' : ''} onClick={() => { setSubject('history'); setLesson('محطات من التاريخ السعودي'); }}>
                 <BookOpen /><strong>التاريخ</strong><span>رحلة عبر الزمن</span>
               </button>
+              <button type="button" aria-pressed={subject === 'sports'} className={subject === 'sports' ? 'selected' : ''} onClick={() => { setSubject('sports'); setLesson('توزيع اللاعبين والتمركز'); }}>
+                <Users /><strong>الرياضة</strong><span>كن المدرب داخل الملعب</span>
+              </button>
             </div>
             <label htmlFor="lesson">عنوان الدرس</label>
             <input required id="lesson" value={lesson} onChange={event => setLesson(event.target.value)} placeholder="ما الدرس الذي تريد تحويله إلى تجربة؟" />
