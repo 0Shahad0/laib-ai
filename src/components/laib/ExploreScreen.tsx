@@ -1,60 +1,128 @@
-import {useAssistantContext} from './assistant/context'
-import { useState } from 'react';
-import { Compass, MapPin, ArrowUpLeft, ShieldCheck, LockKeyhole, Check, Navigation, ArrowRight, Building2, Camera } from 'lucide-react';
-import { RouteHeading, DemoLabel } from './Layout';
-import { ChestArt } from './Artwork';
+import { useAssistantContext } from './assistant/context';
+import { useMemo, useState } from 'react';
+import { Compass, MapPin, Navigation, ShieldCheck, Check, LocateFixed, Landmark, BookOpen, Sparkles } from 'lucide-react';
+import { RouteHeading } from './Layout';
 import { GameExperience, Generation } from './Experience';
 import type { Blueprint } from '../../mocks/blueprints';
 
-const EXPLORE_SPOTS = {
-  ground: [
-    { id: 'ground-reception', name: 'منطقة الاستقبال', image: 'ground-reception.jpg' },
-    { id: 'ground-cubes', name: 'المكعبات', image: 'ground-cubes.jpg' },
-    { id: 'ground-wall', name: 'الجدار', image: 'ground-wall.jpg' },
-  ],
-  basement: [
-    { id: 'basement-welcome1', name: 'منطقة الترحيب 1', image: 'basement-welcome1.jpg' },
-    { id: 'basement-welcome2', name: 'منطقة الترحيب 2', image: 'basement-welcome2.jpg' },
-    { id: 'basement-welcome3', name: 'منطقة الترحيب 3', image: 'basement-welcome3.jpg' },
-    { id: 'basement-youth1', name: 'منطقة الشباب 1', image: 'basement-youth1.jpg' },
-    { id: 'basement-youth2', name: 'منطقة الشباب 2', image: 'basement-youth2.jpg' },
-  ],
-} as const;
+type ExplorePlace = {
+  id: string;
+  name: string;
+  kind: string;
+  description: string;
+  latitude: number;
+  longitude: number;
+  radius: number;
+  facts: string;
+};
+
+const HAIL_PLACES: ExplorePlace[] = [
+  {
+    id: 'aarif-fort',
+    name: 'قلعة أعيرف',
+    kind: 'معلم تاريخي',
+    description: 'قلعة حجرية وطينية فوق مرتفع يطل على مدينة حائل.',
+    latitude: 27.51711,
+    longitude: 41.70332,
+    radius: 250,
+    facts: 'قلعة أعيرف تقع وسط مدينة حائل فوق مرتفع يشرف على المدينة. بُنيت من الحجر والطين، ويُعتقد أن بناءها كان قبل عام 1840م ثم وُسعت نحو عام 1890م. ركّز على هذه الحقائق فقط ولا تضف تفاصيل تاريخية غير موثقة.',
+  },
+  {
+    id: 'qishlah-palace',
+    name: 'قصر القشلة',
+    kind: 'موقع تراثي',
+    description: 'مبنى تراثي من الطراز النجدي في قلب مدينة حائل.',
+    latitude: 27.51906,
+    longitude: 41.69442,
+    radius: 250,
+    facts: 'قصر القشلة في مدينة حائل مبنى من الطراز النجدي شُيّد بين عامي 1941 و1943م وكان استخدامه الأصلي ثكنة عسكرية. استخدم هذه المعلومات فقط ولا تخترع أحداثًا أو تفاصيل إضافية.',
+  },
+  {
+    id: 'barzan-palace',
+    name: 'قصر برزان',
+    kind: 'موقع تاريخي',
+    description: 'موقع قصر تاريخي ارتبط بتاريخ مدينة حائل.',
+    latitude: 27.52493,
+    longitude: 41.70514,
+    radius: 250,
+    facts: 'قصر برزان قصر تاريخي في مدينة حائل، بدأ بناؤه عام 1808م في عهد الأمير محمد بن عبد المحسن آل علي. استخدم هذه المعلومة العامة فقط، ولا تخترع تفاصيل عن أجزاء القصر أو وضعه الحالي.',
+  },
+];
+
+function distanceInMeters(lat1: number, lon1: number, lat2: number, lon2: number) {
+  const radians = (value: number) => value * Math.PI / 180;
+  const dLat = radians(lat2 - lat1);
+  const dLon = radians(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2
+    + Math.cos(radians(lat1)) * Math.cos(radians(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
 
 export function ExploreScreen() {
-  const [mode, setMode] = useState<'location' | 'intro' | 'loading' | 'game' | 'error'>('location');
   const [permission, setPermission] = useState<'idle' | 'pending' | 'denied' | 'nearby' | 'outside' | 'unavailable'>('idle');
-  const [demo, setDemo] = useState(false);
+  const [selectedPlaceId, setSelectedPlaceId] = useState('');
+  const [verified, setVerified] = useState(false);
+  const [mode, setMode] = useState<'discover' | 'loading' | 'game' | 'error'>('discover');
   const [blueprint, setBlueprint] = useState<Blueprint | null>(null);
   const [generationError, setGenerationError] = useState('');
-  const [floor, setFloor] = useState<'ground' | 'basement'>('ground');
-  const [selectedSpot, setSelectedSpot] = useState('');
 
-  useAssistantContext('explore', { mode, permission, demo });
+  const selectedPlace = useMemo(
+    () => HAIL_PLACES.find(place => place.id === selectedPlaceId) || null,
+    [selectedPlaceId],
+  );
+
+  useAssistantContext('explore', {
+    mode,
+    permission,
+    selectedPlace: selectedPlace?.name || '',
+    locationVerified: verified,
+  });
 
   function locate() {
-    if (!navigator.geolocation) { setPermission('unavailable'); return; }
+    if (!navigator.geolocation) {
+      setPermission('unavailable');
+      return;
+    }
     setPermission('pending');
     navigator.geolocation.getCurrentPosition(
       position => {
-        const targetLat = 27.4823537;
-        const targetLng = 41.7056153;
-        const toRad = (value: number) => value * Math.PI / 180;
-        const dLat = toRad(position.coords.latitude - targetLat);
-        const dLng = toRad(position.coords.longitude - targetLng);
-        const a = Math.sin(dLat / 2) ** 2
-          + Math.cos(toRad(targetLat)) * Math.cos(toRad(position.coords.latitude)) * Math.sin(dLng / 2) ** 2;
-        const distance = 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        const accurateEnough = position.coords.accuracy <= 500;
-        setPermission(accurateEnough && distance <= 750 ? 'nearby' : 'outside');
-        if (accurateEnough && distance <= 250) setDemo(false);
+        const nearest = HAIL_PLACES
+          .map(place => ({
+            place,
+            distance: distanceInMeters(
+              position.coords.latitude,
+              position.coords.longitude,
+              place.latitude,
+              place.longitude,
+            ),
+          }))
+          .sort((a, b) => a.distance - b.distance)[0];
+
+        if (position.coords.accuracy > 100) {
+          setPermission('unavailable');
+          setVerified(false);
+          return;
+        }
+        if (nearest && nearest.distance <= nearest.place.radius) {
+          setSelectedPlaceId(nearest.place.id);
+          setVerified(true);
+          setPermission('nearby');
+        } else {
+          setSelectedPlaceId('');
+          setVerified(false);
+          setPermission('outside');
+        }
       },
-      error => setPermission(error.code === 1 ? 'denied' : 'unavailable'),
-      { timeout: 12000, maximumAge: 0, enableHighAccuracy: true }
+      error => {
+        setPermission(error.code === 1 ? 'denied' : 'unavailable');
+        setVerified(false);
+      },
+      { timeout: 15000, maximumAge: 0, enableHighAccuracy: true },
     );
   }
 
   async function startAdventure() {
+    if (!selectedPlace) return;
     setMode('loading');
     setGenerationError('');
     setBlueprint(null);
@@ -64,62 +132,120 @@ export function ExploreScreen() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           category: 'explore',
-          interest: 'fictional cultural treasure adventure',
-          topic: `مغامرة بيت الثقافة في حائل، الدور ${floor === 'ground' ? 'الأرضي G' : 'القبو B'}، الموقع المختار ${EXPLORE_SPOTS[floor].find(spot => spot.id === selectedSpot)?.name || selectedSpot}. أنشئ ثلاثة ألغاز اختيار من متعدد مستوحاة من فكرة الاستكشاف الثقافي، دون اختلاق معلومات واقعية عن المبنى أو وصف الموقع المختار كحقيقة غير متحققة.`,
+          interest: 'Hail heritage and cultural discovery',
+          topic: `أنشئ تجربة تفاعلية للزائر في ${selectedPlace.name}. نوع الموقع: ${selectedPlace.kind}. الحقائق الموثوقة المتاحة: ${selectedPlace.facts} حالة الوصول: ${verified ? 'تم التحقق جغرافيًا من قرب المستخدم' : 'اختيار يدوي من المستخدم دون تحقق جغرافي'}. أنشئ 3 مراحل متنوعة مناسبة للمكان، ثم قصة ختامية قصيرة مستندة حصريًا إلى الحقائق الموثوقة المذكورة. لا تخترع معلومات أو تواريخ أو تفاصيل عن الموقع. اجعل الأسئلة ممتعة وتنشّط التفكير.`,
           difficulty: 'medium',
         }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.success || !data.blueprint) {
-        throw new Error(data.message || 'تعذّر إنشاء المغامرة. حاول مرة أخرى.');
+        throw new Error(data.message || 'تعذّر إنشاء تجربة المكان. حاول مرة أخرى.');
       }
       setBlueprint(data.blueprint as Blueprint);
       setMode('game');
     } catch (error) {
-      setGenerationError(error instanceof Error ? error.message : 'حدث خطأ غير متوقع أثناء إنشاء المغامرة.');
+      setGenerationError(error instanceof Error ? error.message : 'حدث خطأ غير متوقع أثناء إنشاء التجربة.');
       setMode('error');
     }
   }
 
+  function chooseManually(placeId: string) {
+    setSelectedPlaceId(placeId);
+    setVerified(false);
+    setPermission('idle');
+  }
+
   return (
     <main className="path-page page-width tone-explore">
-      <RouteHeading tone="explore" eyebrow="LA’IB EXPLORE" title="الأماكن تخبّئ حكايات. اكتشفها." description="مغامرة ثقافية تُشعل فضولك. افتح الصناديق، اجمع الخيوط، واكشف السر." />
-      {mode === 'location' ? (
-        <div className="explore-entry">
-          <div className="explore-arch"><div className="arch-lines" /><ChestArt /><span className="arch-title">لكل مكان<br /><strong>حكاية تنتظر.</strong></span><span className="arch-coordinate" dir="ltr">THE NEXT CHAPTER IS YOURS.</span></div>
-          <div className="explore-location">
-            <span className="section-kicker"><Compass size={17} /> رحلتك تبدأ من هنا</span>
-            <h2>هل أنت قريب من المغامرة؟</h2>
-            <p>نطلب الوصول إلى موقعك لاقتراح مغامرات قريبة. لا نحفظ الموقع في هذا العرض، ولا نعرض إحداثيات وهمية.</p>
-            <div className="location-state" role="status"><MapPin size={25} /><div>
-              <strong>{permission === 'pending' ? 'نبحث عن موقعك…' : permission === 'denied' ? 'لم يُسمح بالوصول إلى الموقع' : permission === 'nearby' ? 'أنت بالقرب من بيت الثقافة!' : permission === 'outside' ? 'أنتِ خارج نطاق بيت الثقافة' : permission === 'unavailable' ? 'تعذّر تحديد موقعك' : 'اكتشف ما حولك'}</strong>
-              <p>{permission === 'denied' ? 'يمكنك تغيير إذن الموقع في المتصفح أو استخدام الوضع التجريبي.' : permission === 'nearby' ? 'تم التحقق من قربك من الوجهة. يمكنك بدء المغامرة.' : permission === 'outside' ? 'اقتربي من بيت الثقافة في حائل وحاولي مرة أخرى. نحتاج دقة موقع جيدة للتحقق.' : permission === 'unavailable' ? 'تحقّقي من إعدادات الموقع، أو ابدئي العرض التجريبي.' : 'الموقع يُستخدم فقط بعد موافقتك.'}</p>
-            </div></div>
-            <button className="button button-primary" disabled={permission === 'pending'} onClick={locate}><Navigation size={17} /> {permission === 'pending' ? 'جارٍ تحديد الموقع' : 'السماح بالوصول إلى الموقع'}</button>
-            {permission === 'nearby' && <button className="button button-primary" onClick={() => { setDemo(false); setMode('intro'); }}>ابدئي مغامرة بيت الثقافة <ArrowUpLeft size={18} /></button>}
-            <div className="demo-invitation"><span className="demo-label">وضع تجريبي</span><h3>عِش «سر بيت الثقافة» من أي مكان</h3><p>محاكاة القرب من الوجهة. لا تحتاج إذن الموقع.</p><button className="button button-secondary" onClick={() => { setDemo(true); setMode('intro'); }}>جرّب المغامرة <ArrowUpLeft size={18} /></button></div>
-            <p className="privacy-note"><ShieldCheck size={15} /> قرار المشاركة دائماً لك.</p>
+      <RouteHeading
+        tone="explore"
+        eyebrow="LA’IB EXPLORE · HAIL"
+        title="كل مكان له حكاية. اكتشفها."
+        description="اكتشف المواقع الثقافية والتاريخية في حائل، واختبر معرفتك بتجربة تفاعلية صُممت للمكان الذي تزوره."
+      />
+      {mode === 'discover' ? (
+        <section className="hail-explore">
+          <div className="hail-explore-intro">
+            <div className="hail-explore-icon"><Compass size={34} /></div>
+            <span className="section-kicker"><LocateFixed size={16} /> اكتشاف الموقع</span>
+            <h2>وش المكان اللي أنت فيه؟</h2>
+            <p>اسمح لنا بالوصول لموقعك لنتحقق من قربك من أحد المواقع المسجلة. وإذا ما رغبت بمشاركة موقعك، تقدر تختار المكان يدويًا.</p>
+            <button className="button button-primary" onClick={locate} disabled={permission === 'pending'}>
+              <Navigation size={17} />
+              {permission === 'pending' ? 'جارٍ التحقق من موقعك…' : 'تحقق من موقعي'}
+            </button>
+            <div className="hail-location-status" role="status">
+              <MapPin size={20} />
+              <div>
+                <strong>
+                  {permission === 'pending' ? 'نحدد أقرب موقع…'
+                    : permission === 'nearby' ? 'تم التحقق من موقعك'
+                      : permission === 'outside' ? 'ما لقينا موقعًا مسجلًا قريبًا منك'
+                        : permission === 'denied' ? 'إذن الموقع غير متاح'
+                          : permission === 'unavailable' ? 'تعذر تحديد موقعك بدقة'
+                            : 'موقعك تحت سيطرتك'}
+                </strong>
+                <p>
+                  {permission === 'nearby' && selectedPlace ? `أنت بالقرب من ${selectedPlace.name}. تقدر تبدأ الاستكشاف.`
+                    : permission === 'outside' ? 'اختر أحد المواقع يدويًا، أو جرّب التحقق مرة ثانية وأنت في الموقع.'
+                      : permission === 'denied' ? 'ما يحتاج تشارك موقعك؛ اختر موقعًا من القائمة للمعاينة اليدوية.'
+                        : permission === 'unavailable' ? 'تأكد من تفعيل GPS ودقة الموقع، أو اختر موقعًا يدويًا.'
+                          : 'لن نطلب موقعك إلا عند الضغط على زر التحقق.'}
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      ) : mode === 'intro' ? (
-        <div className="adventure-intro">
-          <button className="text-button" onClick={() => setMode('location')}><ArrowRight size={17} /> العودة للاكتشاف</button>
-          <DemoLabel />
-          {demo && <span className="nearby-demo"><Check size={14} /> محاكاة: أنت بالقرب من بيت الثقافة</span>}
-          <ChestArt />
-          <span className="eyebrow">ثلاثة صناديق. حكاية واحدة.</span>
-          <h2>سر بيت الثقافة</h2>
-          <p>في بيتٍ خيالي للحكايات، ترك الراوي ثلاثة صناديق.<br />في كل صندوق لغز، وفي كل لغز خيط من الذاكرة.<br />هل تستطيع جمع الكنوز وإكمال الحكاية؟</p>
-          <div className="intro-chests">{['كنز الحكايات', 'كنز الألوان', 'كنز الذاكرة'].map((s, i) => <span key={s}>{i === 0 ? <Compass /> : <LockKeyhole />}{s}</span>)}</div>
-          <span className="small-note">مغامرة خيالية مولّدة، وليست معلومات موثّقة عن موقع حقيقي.</span>
-          <button className="button button-primary" onClick={startAdventure}>ابدأ المغامرة <ArrowUpLeft size={18} /></button>
-        </div>
+
+          <div className="hail-place-list">
+            <div className="hail-place-heading">
+              <div>
+                <span className="section-kicker"><Landmark size={16} /> مواقع حائل</span>
+                <h2>اختر وجهتك</h2>
+              </div>
+              <span>{HAIL_PLACES.length} مواقع مبدئية</span>
+            </div>
+            <div className="hail-place-grid">
+              {HAIL_PLACES.map(place => (
+                <button
+                  type="button"
+                  key={place.id}
+                  className={`hail-place-card ${selectedPlaceId === place.id ? 'selected' : ''}`}
+                  onClick={() => chooseManually(place.id)}
+                  aria-pressed={selectedPlaceId === place.id}
+                >
+                  <span className="hail-place-card-icon"><Landmark size={22} /></span>
+                  <span className="hail-place-kind">{place.kind}</span>
+                  <strong>{place.name}</strong>
+                  <span className="hail-place-description">{place.description}</span>
+                  {selectedPlaceId === place.id && <span className="hail-place-selected"><Check size={15} /> تم الاختيار</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {selectedPlace && (
+            <div className="hail-selected-place">
+              <div>
+                <span className="section-kicker"><Sparkles size={15} /> وجهتك المختارة</span>
+                <h3>{selectedPlace.name}</h3>
+                <p>{selectedPlace.description}</p>
+                <span className={verified ? 'hail-verification verified' : 'hail-verification'}>
+                  {verified ? <><ShieldCheck size={15} /> تم التحقق من قربك عبر GPS</> : <><MapPin size={15} /> اختيار يدوي · لم يتم التحقق من وجودك بالموقع</>}
+                </span>
+              </div>
+              <button className="button button-primary" onClick={startAdventure}>
+                استكشف المكان <BookOpen size={17} />
+              </button>
+            </div>
+          )}
+          <p className="hail-privacy-note"><ShieldCheck size={15} /> نستخدم موقعك للتحقق من القرب فقط، ولا نحتاج إلى الكاميرا.</p>
+        </section>
       ) : mode === 'loading' ? (
         <Generation />
       ) : mode === 'error' ? (
         <Generation error={generationError} onRetry={startAdventure} />
       ) : blueprint ? (
-        <GameExperience key={blueprint.id} blueprint={blueprint} onExit={() => setMode('intro')} />
+        <GameExperience key={blueprint.id} blueprint={blueprint} onExit={() => setMode('discover')} />
       ) : null}
     </main>
   );
