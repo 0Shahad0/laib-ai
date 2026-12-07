@@ -88,27 +88,36 @@ export const BlueprintSchema = BlueprintBaseSchema.superRefine(
       });
     }
 
-    // التحقق من توافق الإجابة مع الخيارات
+    // التحقق من توافق الإجابة مع نوع المرحلة
     for (const [index, stage] of stages.entries()) {
-      if (
-        stage.type !== "molecule" &&
-        !stage.options.includes(stage.answer)
-      ) {
+      if (stage.type === "molecule") {
+        if (stage.answer !== "H,H,O") {
+          ctx.addIssue({
+            code: "custom",
+            path: ["stages", index, "answer"],
+            message: "Molecule answer must be H,H,O.",
+          });
+        }
+      } else if (stage.type === "sequence") {
+        const orderedAnswer = stage.answer.split("|");
+
+        const isValidSequence =
+          orderedAnswer.length === stage.options.length &&
+          new Set(orderedAnswer).size === stage.options.length &&
+          stage.options.every((option) => orderedAnswer.includes(option));
+
+        if (!isValidSequence) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["stages", index, "answer"],
+            message: "Sequence answer must contain all options exactly once.",
+          });
+        }
+      } else if (!stage.options.includes(stage.answer)) {
         ctx.addIssue({
           code: "custom",
           path: ["stages", index, "answer"],
           message: "The answer must match one of the stage options.",
-        });
-      }
-
-      if (
-        stage.type === "molecule" &&
-        stage.answer !== "H,H,O"
-      ) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["stages", index, "answer"],
-          message: "Molecule answer must be H,H,O.",
         });
       }
     }
