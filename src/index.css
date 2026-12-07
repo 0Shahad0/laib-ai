@@ -50,3 +50,37 @@
 .tone-explore .laib-chest-viewport .feedback{margin-top:16px}
 .tone-explore .laib-chest-scene>.game-actions{min-height:44px}
 @media(max-width:760px){.tone-explore.game-shell{padding:18px 12px 28px}.tone-explore .laib-chest-viewport{height: min(82vh,760px);min-height:650px}.tone-explore .laib-chest-model{padding-top:24px}.tone-explore .laib-chest-model canvas{max-height:270px!important}.tone-explore .laib-chest-viewport .answer-grid{grid-template-columns:1fr;gap:9px}.tone-explore .laib-chest-viewport .answer-option{min-height:52px;padding:12px 14px}.tone-explore .laib-chest-viewport>div[style*="z-index: 3"]{inset:auto 10px 10px!important;padding:16px!important;max-height:58%!important}}
+
+/* Stable Explore treasure layout: camera, chest, question and controls are separate */
+.laib-chest-scene{width:100%;max-width:1120px;margin:22px auto 30px;display:flex;flex-direction:column;gap:16px}
+.laib-chest-viewport{position:relative;isolation:isolate;width:100%;height:clamp(380px,54vh,560px);min-height:380px;overflow:hidden;border:1px solid color-mix(in oklch,var(--gold) 40%,var(--border));border-radius:22px;background:#080d18}
+.laib-chest-viewport>.laib-camera-feed{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.laib-chest-viewport>.laib-chest-model{position:absolute!important;inset:0;z-index:1;width:100%;height:100%;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;pointer-events:none}
+.laib-chest-viewport>.laib-chest-model>div:first-child{width:100%;height:100%;min-height:0!important}
+.laib-chest-viewport>.laib-chest-model canvas{display:block;width:100%!important;height:100%!important;max-height:100%!important}
+.laib-chest-viewport>.laib-chest-model>div:nth-child(2),.laib-chest-viewport>.laib-chest-model>div:last-child{display:none}
+.chest-camera-hint{position:absolute;z-index:2;bottom:14px;left:50%;transform:translateX(-50%);max-width:90%;padding:9px 15px;border-radius:12px;background:#101722ef;color:#f3f4f6;font-size:13px;text-align:center;white-space:nowrap}
+.chest-search-overlay{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:24px;background:#080d18c9;color:#fff}
+.chest-search-overlay>div{max-width:480px}
+.chest-search-overlay h3{font-size:24px;margin:12px 0}
+.chest-search-overlay p{color:#c1c8d3;line-height:1.9;margin:0 0 18px}
+.chest-search-overlay .button{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.chest-question-panel{position:relative;z-index:5;width:100%;max-width:1000px;margin:0 auto;padding:25px clamp(18px,3vw,34px);border:1px solid color-mix(in oklch,var(--gold) 48%,var(--border));border-radius:20px;background:#111925;box-shadow:0 12px 34px #0003;text-align:right}
+.chest-question-heading h3{font-size:20px;color:var(--gold);margin-top:7px}
+.chest-question{font-size:20px;line-height:1.9;color:var(--foreground);margin:13px 0 20px}
+.chest-question-panel .answer-grid{width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.chest-question-panel .answer-option{min-height:72px;padding:15px;justify-content:flex-start;white-space:normal;line-height:1.65}
+.chest-question-panel .feedback{margin-top:17px}
+.chest-next-button{width:100%;margin-top:18px;justify-content:center}
+.chest-controls{display:flex;justify-content:center;align-items:center;min-height:54px;gap:12px}
+.chest-controls .button{min-width:240px;justify-content:center}
+.chest-camera-note{text-align:center;max-width:780px;margin:0 auto}
+@media(max-width:760px){
+ .laib-chest-viewport{height:420px;min-height:420px}
+ .chest-question-panel{padding:18px 14px}
+ .chest-question{font-size:17px}
+ .chest-question-panel .answer-grid{grid-template-columns:1fr;gap:9px}
+ .chest-question-panel .answer-option{min-height:56px;padding:12px 14px}
+ .chest-controls .button{width:100%;min-width:0}
+ .chest-camera-hint{font-size:11px;white-space:normal}
+}
