@@ -5,7 +5,7 @@ Allowed stage types:
 - molecule: Simple educational molecule-building activities.
 - sequence: Ordering historical events or steps.
 - choice: Multiple-choice questions and riddles.
-- hotspot: An illustrated, interactive landmark-concept selection. The app displays a symbolic diagram, not a real photograph.
+- hotspot: An interactive selection challenge about a visible feature or concept at the selected place.
 
 Every stage must contain:
 id, type, title, content, options, answer, points, explanation.
@@ -15,7 +15,7 @@ For sequence stages, the answer must contain every option exactly once,
 joined with the "|" character, in the correct order.
 For molecule stages, the answer must be "H,H,O".
 
-For hotspot stages, options must be short labels for concepts explicitly supported by Topic (for example location, material, or purpose). Do not claim the symbolic illustration is an accurate reconstruction or photograph of the real site.
+For hotspot stages, options must be short labels for concepts explicitly supported by Topic. The interface may show a real photograph of the selected place. Never describe the photo as a symbolic illustration or reconstruction.
 Never create unsupported stage types.
 Never include React, HTML, CSS, JavaScript, or executable code.
 `;
@@ -58,7 +58,7 @@ Do not invent scientific facts, historical dates, or unsupported claims.
   explore: `
 Create a location-based cultural and heritage discovery experience for the exact place and facts supplied in Topic.
 Generate exactly 3 stages. Use a varied mix of choice, logic, sequence, and hotspot stages where appropriate. Include one hotspot stage when the supplied facts support a visual concept challenge. Do not use camera, treasure chest, or fictional map mechanics.
-Every question, answer, and explanation must be relevant to the selected place and grounded only in the verified facts supplied in Topic. Do not add dates, people, architectural details, events, access rules, or claims that are not in Topic.
+Every question, answer, and explanation must be relevant to the selected place and grounded only in the verified facts supplied in Topic. Keep stage titles short. The content line must add a clear instruction or question without repeating the title or restating the same idea. Use natural, direct Arabic. Do not include interface disclaimers, meta descriptions such as "يعرض التطبيق رسمًا رمزيًا"، or wording about whether an image is a reconstruction or photograph. Do not add dates, people, architectural details, events, access rules, or claims that are not in Topic.
 Make the activities mentally engaging and varied: include a hotspot visual-selection challenge, a knowledge question, and a reasoning or ordering challenge when the supplied facts support them. If a challenge cannot be grounded in the supplied facts, use a safe reasoning task clearly framed as a general reflection, not as a fact about the site.
 Return a short Arabic closing story in the optional "story" field. The story must be a warm, memorable summary of the place based only on the facts in Topic. Do not invent dialogue or historical events.
 `,
