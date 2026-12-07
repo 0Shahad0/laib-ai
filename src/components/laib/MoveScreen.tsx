@@ -4,14 +4,52 @@ import { ArrowUpLeft, Timer, Zap, BrainCircuit, Goal, Play, Pause, SkipForward, 
 import { RouteHeading, DemoLabel } from './Layout';
 import { BallArt } from './Artwork';
 import { Generation, GameExperience, Completion } from './Experience';
-import { puzzles, activities } from '../../mocks/blueprints';
+import type { Blueprint } from '../../mocks/blueprints';
+import { activities } from '../../mocks/blueprints';
 import { activitySeconds } from '../../mocks/session';
 import { useRewards,newSession } from './Rewards';
 import { FootballStrategyPitch } from './football/FootballStrategyPitch';
 import { Link } from 'react-router-dom';
 import { ActivityMotionStage } from './move/ActivityMotionStage';
-export function MoveScreen(){const [mode,setMode]=useState<'entry'|'physical'|'config'|'loading'|'game'>('entry');const [interest,setInterest]=useState('logic');const [duration,setDuration]=useState(5);const [difficulty,setDifficulty]=useState('متوسط');const ready=useCallback(()=>setMode('game'),[]);useAssistantContext('move',{mode,interest,duration,difficulty});
- return <main className="path-page page-width tone-move"><RouteHeading eyebrow="LA’IB MOVE" title="استراحة صغيرة. طاقة كبيرة." description="ابتعد عن الروتين لدقائق. حرّك جسمك، أو أيقظ فضولك بتحدٍّ يشبهك."/>{mode==='entry'?<div className="move-choices"><button className="choice-card" onClick={()=>setMode('physical')}><div className="physical-art"><Accessibility size={115} strokeWidth={1}/><span className="motion-ring"/></div><span className="eyebrow"><Timer size={15}/> 2 – 10 دقائق</span><h2>استراحة حركية</h2><p>حركات بسيطة ومريحة، تناسب المكتب وتجدّد نشاطك.</p><span className="choice-action">خذ استراحة <ArrowUpLeft/></span></button><button className="choice-card" onClick={()=>setMode('config')}><BallArt/><span className="eyebrow"><BrainCircuit size={15}/> حسب اهتماماتك</span><h2>تحديات حسب اهتماماتك</h2><p>حلّ الشفرات أو اصنع هجمة ذكية. اختر عالم التحدّي.</p><span className="choice-action">صمّم تجربتك <ArrowUpLeft/></span></button></div>:mode==='physical'?<ActivityFlow duration={duration} setDuration={setDuration} onExit={()=>setMode('entry')}/>:mode==='config'?<div className="configuration"><div className="config-main"><button className="text-button" onClick={()=>setMode('entry')}><ArrowRight size={17}/> جميع الاستراحات</button><h2>ما الذي يثير فضولك؟</h2><p>اختر اهتمامك، وسنجهّز لك تجربة تستحق وقتك.</p><label>نوع التحدّي</label><div className="interest-options"><button aria-pressed={interest==='logic'} className={interest==='logic'?'selected':''} onClick={()=>setInterest('logic')}><BrainCircuit/><strong>الألغاز والتفكير</strong><span>فك الشفرة. اكتشف النمط.</span></button><button aria-pressed={interest==='football'} className={interest==='football'?'selected':''} onClick={()=>setInterest('football')}><Goal/><strong>الرياضة والاستراتيجية</strong><span>اقرأ الملعب. اصنع القرار.</span></button></div><label>الوقت المتاح</label><DurationPicker value={duration} onChange={setDuration}/><label htmlFor="difficulty">مستوى الصعوبة</label><select id="difficulty" value={difficulty} onChange={e=>setDifficulty(e.target.value)}><option>سهل</option><option>متوسط</option><option>صعب</option></select><p className="small-note">في العرض التجريبي، اختيارات الوقت والصعوبة تصف طلبك للمحرك؛ التحديات المتاحة ثابتة.</p><button className="button button-primary" onClick={()=>setMode('loading')}>صمّم تجربتي <Zap size={18}/></button></div><aside className="config-aside"><BallArt/><span className="eyebrow" dir="ltr">A BREAK, REIMAGINED.</span><h3>تحدٍّ صغير.<br/>فرق كبير.</h3><p>بلا حساب، بلا انتظار.<br/>فقط أنت ولحظة تستحق التجربة.</p><DemoLabel/></aside></div>:mode==='loading'?<Generation onReady={ready}/>:(interest==='football'?<FootballFlow onExit={()=>setMode('config')}/>:<GameExperience blueprint={puzzles} onExit={()=>setMode('config')}/>)}</main>;
+
+export function MoveScreen(){
+ const [mode,setMode]=useState<'entry'|'physical'|'config'|'loading'|'game'|'error'>('entry');
+ const [interest,setInterest]=useState('logic');
+ const [duration,setDuration]=useState(5);
+ const [difficulty,setDifficulty]=useState('متوسط');
+ const [blueprint,setBlueprint]=useState<Blueprint|null>(null);
+ const [generationError,setGenerationError]=useState('');
+ const ready=useCallback(()=>setMode('game'),[]);
+ useAssistantContext('move',{mode,interest,duration,difficulty});
+
+ async function generateExperience(){
+  setMode('loading');
+  setGenerationError('');
+  setBlueprint(null);
+  try{
+   const response=await fetch('/api/experiences/generate',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+     category:'move',
+     interest,
+     topic:`تجربة مدتها ${duration} دقائق`,
+     difficulty:difficulty==='سهل'?'easy':difficulty==='صعب'?'hard':'medium'
+    })
+   });
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok||!data.success||!data.blueprint){
+    throw new Error(data.message||'تعذّر إنشاء التجربة. حاول مرة أخرى.');
+   }
+   setBlueprint(data.blueprint as Blueprint);
+   setMode('game');
+  }catch(error){
+   setGenerationError(error instanceof Error?error.message:'حدث خطأ غير متوقع أثناء إنشاء التجربة.');
+   setMode('error');
+  }
+ }
+
+ return <main className="path-page page-width tone-move"><RouteHeading eyebrow="LA’IB MOVE" title="استراحة صغيرة. طاقة كبيرة." description="ابتعد عن الروتين لدقائق. حرّك جسمك، أو أيقظ فضولك بتحدٍّ يشبهك."/>{mode==='entry'?<div className="move-choices"><button className="choice-card" onClick={()=>setMode('physical')}><div className="physical-art"><Accessibility size={115} strokeWidth={1}/><span className="motion-ring"/></div><span className="eyebrow"><Timer size={15}/> 2 – 10 دقائق</span><h2>استراحة حركية</h2><p>حركات بسيطة ومريحة، تناسب المكتب وتجدّد نشاطك.</p><span className="choice-action">خذ استراحة <ArrowUpLeft/></span></button><button className="choice-card" onClick={()=>setMode('config')}><BallArt/><span className="eyebrow"><BrainCircuit size={15}/> حسب اهتماماتك</span><h2>تحديات حسب اهتماماتك</h2><p>حلّ الشفرات أو اصنع هجمة ذكية. اختر عالم التحدّي.</p><span className="choice-action">صمّم تجربتك <ArrowUpLeft/></span></button></div>:mode==='physical'?<ActivityFlow duration={duration} setDuration={setDuration} onExit={()=>setMode('entry')}/>:mode==='config'?<div className="configuration"><div className="config-main"><button className="text-button" onClick={()=>setMode('entry')}><ArrowRight size={17}/> جميع الاستراحات</button><h2>ما الذي يثير فضولك؟</h2><p>اختر اهتمامك، وسنجهّز لك تجربة تستحق وقتك.</p><label>نوع التحدّي</label><div className="interest-options"><button aria-pressed={interest==='logic'} className={interest==='logic'?'selected':''} onClick={()=>setInterest('logic')}><BrainCircuit/><strong>الألغاز والتفكير</strong><span>فك الشفرة. اكتشف النمط.</span></button><button aria-pressed={interest==='football'} className={interest==='football'?'selected':''} onClick={()=>setInterest('football')}><Goal/><strong>الرياضة والاستراتيجية</strong><span>اقرأ الملعب. اصنع القرار.</span></button></div><label>الوقت المتاح</label><DurationPicker value={duration} onChange={setDuration}/><label htmlFor="difficulty">مستوى الصعوبة</label><select id="difficulty" value={difficulty} onChange={e=>setDifficulty(e.target.value)}><option>سهل</option><option>متوسط</option><option>صعب</option></select><p className="small-note">سيستخدم المحرك اهتمامك ووقتك ومستوى الصعوبة لإنشاء تحدٍّ مخصص.</p><button className="button button-primary" onClick={generateExperience}>صمّم تجربتي <Zap size={18}/></button></div><aside className="config-aside"><BallArt/><span className="eyebrow" dir="ltr">A BREAK, REIMAGINED.</span><h3>تحدٍّ صغير.<br/>فرق كبير.</h3><p>بلا حساب، بلا انتظار.<br/>فقط أنت ولحظة تستحق التجربة.</p><DemoLabel/></aside></div>:mode==='loading'?<Generation/>:mode==='error'?<Generation error={generationError} onRetry={generateExperience}/>:mode==='game'&&blueprint?<GameExperience key={blueprint.id} blueprint={blueprint} onExit={()=>setMode('config')}/>:null}</main>;
 }
 export function DurationPicker({value,onChange}:{value:number;onChange:(n:number)=>void}){return <div className="duration-picker">{[2,5,10].map(n=><button type="button" key={n} aria-pressed={value===n} className={value===n?'selected':''} onClick={()=>onChange(n)}>{n} دقائق</button>)}</div>}
 function ActivityFlow({duration,setDuration,onExit}:{duration:number;setDuration:(n:number)=>void;onExit:()=>void}){const [started,setStarted]=useState(false);const [paused,setPaused]=useState(true);const [index,setIndex]=useState(0);const [remaining,setRemaining]=useState(activitySeconds(duration,activities.length));const [finished,setFinished]=useState(false);const [completedCount,setCompletedCount]=useState(0);const activity=activities[index];const {earn}=useRewards();const [run,setRun]=useState(newSession);const target=duration===2?10:duration===5?20:30;const earned=Math.floor(target*completedCount/activities.length);useAssistantContext('activity',{status:finished?'finished':!started?'ready':paused?'paused':'running',stage:index+1,total:activities.length,remainingSeconds:remaining,duration,completedCount,activity:activity?.title||''});
