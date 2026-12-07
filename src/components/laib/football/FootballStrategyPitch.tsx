@@ -1,3 +1,4 @@
+import {useAssistantContext} from '../assistant/context'
 import { useState } from "react";
 import { CheckCircle2, XCircle, RotateCcw, ArrowLeft, Trophy } from "lucide-react";
 import {
@@ -42,7 +43,7 @@ export function FootballStrategyPitch({
     (opt) => opt.id === selectedOptionId,
   );
 
-  const solvedCount = Object.values(solvedStages).filter(Boolean).length;
+  const solvedCount = Object.values(solvedStages).filter(Boolean).length;useAssistantContext('football',{stage:stageIndex+1,total:scenarios.length,category:scenario?.category||'',status:finished?'finished':solvedStages[scenario.id]?'solved':selectedOption?'retry':'playing',solvedCount});
 
   const handleSelectOption = (option: TacticalOption) => {
     if (solvedStages[scenario.id]) return;

@@ -1,3 +1,4 @@
+import {useAssistantContext} from '../assistant/context'
 import {useEffect,useRef,useState} from 'react'
 import {Camera,CameraOff,Sparkles} from 'lucide-react'
 import {ARChest} from './ARChest'
@@ -6,7 +7,7 @@ export function ChestScene({onReveal}){
  const [opening,setOpening]=useState(false)
  const [camera,setCamera]=useState(false)
  const [pending,setPending]=useState(false)
- const [message,setMessage]=useState('')
+ const [message,setMessage]=useState('');useAssistantContext('chest',{opening,camera,pending,hasCameraError:Boolean(message)})
  const video=useRef(null),stream=useRef(null),alive=useRef(true),requestId=useRef(0)
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;requestId.current++;stream.current?.getTracks().forEach(t=>t.stop())}},[])
  useEffect(()=>{if(camera&&video.current)video.current.srcObject=stream.current},[camera])

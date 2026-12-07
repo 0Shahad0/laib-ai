@@ -1,9 +1,10 @@
+import {useAssistantContext} from '../assistant/context'
 import {useEffect,useRef,useState} from 'react'
 import * as THREE from 'three'
 
 export function ARChest({onReveal,disabled=false}){
  const [supported,setSupported]=useState(false),[active,setActive]=useState(false),[message,setMessage]=useState('')
- const sessionRef=useRef(null),alive=useRef(true),busy=useRef(false),reveal=useRef(onReveal)
+ useAssistantContext('ar',{supported,active,hasError:Boolean(message)});const sessionRef=useRef(null),alive=useRef(true),busy=useRef(false),reveal=useRef(onReveal)
  reveal.current=onReveal
  useEffect(()=>{alive.current=true;let cancelled=false;navigator.xr?.isSessionSupported('immersive-ar').then(v=>{if(!cancelled)setSupported(v)}).catch(()=>{});return()=>{cancelled=true;alive.current=false;sessionRef.current?.end().catch(()=>{})}},[])
  async function start(){

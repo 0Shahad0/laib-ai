@@ -1,3 +1,4 @@
+import {useAssistantContext} from './assistant/context'
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUp, ArrowDown, Check, RotateCcw, Trophy, Maximize, Minimize, Sparkles, X, LockKeyhole, MapPin, Camera } from 'lucide-react';
@@ -11,7 +12,7 @@ export function Completion({title,score,total,onRestart}:{title:string;score:num
 export function GameExperience({blueprint,onExit}:{blueprint:Blueprint;onExit:()=>void}){
  const [session,setSession]=useState(initialSession);const {earn}=useRewards();const [run,setRun]=useState(newSession);const [chestOpen,setChestOpen]=useState(false);const [fullscreen,setFullscreen]=useState(false);const [fullscreenError,setFullscreenError]=useState('');const ref=useRef<HTMLDivElement>(null);
  useEffect(()=>{const update=()=>setFullscreen(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',update);return ()=>document.removeEventListener('fullscreenchange',update)},[]);
- const stage=blueprint.stages[session.index];const isExplore=blueprint.category==='explore';
+ const stage=blueprint.stages[session.index];const isExplore=blueprint.category==='explore';useAssistantContext('game',{category:blueprint.category,title:blueprint.title,stage:session.index+1,total:blueprint.stages.length,stageType:stage?.type||'',status:session.completed?'finished':session.solved?'solved':isExplore&&!chestOpen?'chest_closed':'playing',score:session.score,fullscreen});
  useEffect(()=>{if(session.completed){earn(run,isExplore?100:blueprint.category==='classroom'?30:session.score)}},[session.completed,session.score,earn,run,isExplore,blueprint.category]);
  async function present(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(ref.current?.requestFullscreen)await ref.current.requestFullscreen();else setFullscreenError('العرض الكامل غير مدعوم هنا. يمكنك تكبير نافذة المتصفح.')}catch{setFullscreenError('تعذّر فتح العرض الكامل في هذه النافذة. افتح التجربة في نافذة مستقلة.')}}
  if(session.completed)return <Completion title={blueprint.title} score={isExplore?100:blueprint.category==='classroom'?30:session.score} total={isExplore?100:blueprint.category==='classroom'?30:blueprint.stages.reduce((n,s)=>n+s.points,0)} onRestart={()=>{setRun(newSession());setSession(initialSession());setChestOpen(false)}}/>;
