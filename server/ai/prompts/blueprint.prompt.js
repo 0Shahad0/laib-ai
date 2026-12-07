@@ -29,25 +29,27 @@ Physical activities are predefined by the application.
 
   classroom: `
 Create an educational classroom experience using the user's selected subject and lesson.
+Adapt the challenge count to the duration written in Topic:
+- 5 minutes: exactly 2 stages.
+- 10 minutes: exactly 3 stages.
+- 15 minutes: exactly 4 stages.
+Use the grade written in Topic to adjust vocabulary, complexity, and hints.
+Make every generated session meaningfully different: vary the question wording, examples, options, challenge scenario, and explanations. Never reuse a fixed question template or repeat the same challenge within one session.
 If Interest is "science":
-- Generate 1 to 3 stages.
-- Use molecule stages only.
-- Each stage must be a hands-on atom-assembly challenge about the requested science lesson.
-- For water, ask learners to assemble exactly two hydrogen atoms and one oxygen atom; answer must be "H,H,O".
-- Keep every activity focused on the requested science lesson.
+- For a water lesson, include exactly one molecule stage where learners assemble two hydrogen atoms and one oxygen atom; answer "H,H,O". Use the remaining stages as a mix of choice and logic stages that test different concepts about the requested lesson.
+- For any other science lesson, do not use the water molecule stage. Use a mix of choice and logic stages with hands-on, concrete classroom tasks.
+- Ensure every question and activity is directly about the requested lesson, not generic science trivia.
 If Interest is "sports":
-- Generate 2 to 4 stages.
 - Use football stages only.
-- Each stage must present a football tactics challenge where the learner acts as the coach and chooses which player or position solves the situation.
-- Options must be concise player labels or tactical choices; the answer must exactly match one option.
-- Keep the challenge appropriate to the selected grade and requested sports lesson.
+- Each stage must be a different tactical scenario. The learner acts as coach and chooses the player, position, or tactical move that solves the situation.
+- Options must be concise and the answer must exactly match one option.
+- Vary formation, passing, defending, and positioning situations where relevant to the requested lesson.
 If Interest is "history":
-- Generate 2 to 4 stages.
-- Use sequence stages only.
-- Each stage must ask learners to arrange the provided historical events or steps in the correct order.
-- Keep every activity focused on the requested history lesson.
+- Use a mix of sequence and choice stages.
+- Sequence stages ask learners to arrange the provided events in the correct order; choice stages test a different fact or consequence from the same lesson.
+- Keep all content directly tied to the requested history lesson and selected grade.
 Use simple, age-appropriate educational explanations for the requested grade.
-Respect the requested lesson topic.
+Respect the requested lesson topic and duration.
 Do not invent scientific facts, historical dates, or unsupported claims.
 `,
 
