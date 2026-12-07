@@ -28,8 +28,8 @@ export function ExploreScreen() {
         const a = Math.sin(dLat / 2) ** 2
           + Math.cos(toRad(targetLat)) * Math.cos(toRad(position.coords.latitude)) * Math.sin(dLng / 2) ** 2;
         const distance = 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        const accurateEnough = position.coords.accuracy <= 150;
-        setPermission(accurateEnough && distance <= 250 ? 'nearby' : 'outside');
+        const accurateEnough = position.coords.accuracy <= 500;
+        setPermission(accurateEnough && distance <= 750 ? 'nearby' : 'outside');
         if (accurateEnough && distance <= 250) setDemo(false);
       },
       error => setPermission(error.code === 1 ? 'denied' : 'unavailable'),
@@ -79,7 +79,8 @@ export function ExploreScreen() {
               <p>{permission === 'denied' ? 'يمكنك تغيير إذن الموقع في المتصفح أو استخدام الوضع التجريبي.' : permission === 'nearby' ? 'تم التحقق من قربك من الوجهة. يمكنك بدء المغامرة.' : permission === 'outside' ? 'اقتربي من بيت الثقافة في حائل وحاولي مرة أخرى. نحتاج دقة موقع جيدة للتحقق.' : permission === 'unavailable' ? 'تحقّقي من إعدادات الموقع، أو ابدئي العرض التجريبي.' : 'الموقع يُستخدم فقط بعد موافقتك.'}</p>
             </div></div>
             <button className="button button-primary" disabled={permission === 'pending'} onClick={locate}><Navigation size={17} /> {permission === 'pending' ? 'جارٍ تحديد الموقع' : 'السماح بالوصول إلى الموقع'}</button>
-            {permission === 'nearby' && <button className="button button-primary" onClick={() => { setDemo(false); setMode('intro'); }}>ابدئي مغامرة بيت الثقافة <ArrowUpLeft size={18} /></button>}\n            <div className="demo-invitation"><span className="demo-label">وضع تجريبي</span><h3>عِش «سر بيت الثقافة» من أي مكان</h3><p>محاكاة القرب من الوجهة. لا تحتاج إذن الموقع.</p><button className="button button-secondary" onClick={() => { setDemo(true); setMode('intro'); }}>جرّب المغامرة <ArrowUpLeft size={18} /></button></div>
+            {permission === 'nearby' && <button className="button button-primary" onClick={() => { setDemo(false); setMode('intro'); }}>ابدئي مغامرة بيت الثقافة <ArrowUpLeft size={18} /></button>}
+            <div className="demo-invitation"><span className="demo-label">وضع تجريبي</span><h3>عِش «سر بيت الثقافة» من أي مكان</h3><p>محاكاة القرب من الوجهة. لا تحتاج إذن الموقع.</p><button className="button button-secondary" onClick={() => { setDemo(true); setMode('intro'); }}>جرّب المغامرة <ArrowUpLeft size={18} /></button></div>
             <p className="privacy-note"><ShieldCheck size={15} /> قرار المشاركة دائماً لك.</p>
           </div>
         </div>
