@@ -12,3 +12,13 @@ export function nextStage(session:Session,total:number):Session{
 }
 export function isUnlocked(index:number,current:number):boolean{return index<=current;}
 export function activitySeconds(minutes:number,count:number):number{return minutes*60/count;}
+
+export interface ScoreFeedback { headline: string; message: string; }
+export function getScoreFeedback(score: number, total: number): ScoreFeedback {
+ const percentage = total > 0 ? Math.max(0, Math.min(100, (score / total) * 100)) : 0;
+ if (percentage >= 100) return { headline: 'أبدعت! أداء مثالي.', message: 'حققت الدرجة الكاملة. استمر بهذا التألق!' };
+ if (percentage >= 80) return { headline: 'أداء رائع!', message: 'نتيجتك ممتازة، وبقيت لك خطوات بسيطة نحو الدرجة الكاملة.' };
+ if (percentage >= 50) return { headline: 'أحسنت! تقدّم واضح.', message: 'أنجزت جزءاً جيداً من التحدّي. واصل التعلّم وحاول تحسين نتيجتك.' };
+ if (percentage > 0) return { headline: 'بداية جيدة، واصل المحاولة.', message: 'كل إجابة تعلّمك شيئاً جديداً. جرّب مرة أخرى لتحقق نقاطاً أكثر.' };
+ return { headline: 'كل بداية فرصة للتعلّم.', message: 'لم تحصل على نقاط في هذه الجولة. لا بأس، راجع التحدّي وحاول من جديد!' };
+}

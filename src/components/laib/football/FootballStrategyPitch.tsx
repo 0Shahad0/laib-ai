@@ -1,4 +1,5 @@
 import {ExperienceFeedback} from '../Feedback';
+import { getScoreFeedback } from '../../../mocks/session';
 import {useAssistantContext} from '../assistant/context'
 import { useState } from "react";
 import { CheckCircle2, XCircle, RotateCcw, ArrowLeft, Trophy } from "lucide-react";
@@ -80,17 +81,22 @@ export function FootballStrategyPitch({
   };
 
   if (finished) {
+    const finalScore = firstTrySolvedCount * 10;
+    const finalTotal = scenarios.length * 10;
+    const resultMessage = getScoreFeedback(finalScore, finalTotal);
     return (
       <div className="laib-panel mx-auto max-w-3xl p-8 text-center">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-move/15 text-move laib-glow-lime">
           <Trophy className="h-8 w-8" />
         </div>
-        <h2 className="mt-4 text-2xl font-bold text-foreground">اكتمل التحدي التكتيكي</h2>
+        <h2 className="mt-4 text-2xl font-bold text-foreground">{resultMessage.headline}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{resultMessage.message}</p>
+        <p className="mt-2 text-sm text-muted-foreground">اكتمل التحدي التكتيكي عبر {scenarios.length} مواقف كروية.</p>
         <p className="mt-2 text-sm text-muted-foreground">
           قراءة ميدانية ذكية عبر {scenarios.length} مواقف كروية مختلفة.
         </p>
         <div className="mt-5 font-display text-4xl font-bold text-move">
-          {firstTrySolvedCount * 10} نقطة
+          {finalScore} من {finalTotal} نقطة
         </div>
         <button
           type="button"
