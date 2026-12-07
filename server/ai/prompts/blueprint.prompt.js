@@ -56,11 +56,18 @@ Do not invent scientific facts, historical dates, or unsupported claims.
 `,
 
   explore: `
-Create a location-based cultural and heritage discovery experience for the exact place and facts supplied in Topic.
-Generate exactly 3 stages. Use a varied mix of choice, logic, sequence, and hotspot stages where appropriate. Include one hotspot stage when the supplied facts support a visual concept challenge. Do not use camera, treasure chest, or fictional map mechanics.
-Every question, answer, and explanation must be relevant to the selected place and grounded only in the verified facts supplied in Topic. Keep stage titles short. The content line must add a clear instruction or question without repeating the title or restating the same idea. Use natural, direct Arabic. Do not include interface disclaimers, meta descriptions such as "يعرض التطبيق رسمًا رمزيًا"، or wording about whether an image is a reconstruction or photograph. Do not add dates, people, architectural details, events, access rules, or claims that are not in Topic.
-Make the activities mentally engaging and varied: include a hotspot visual-selection challenge, a knowledge question, and a reasoning or ordering challenge when the supplied facts support them. If a challenge cannot be grounded in the supplied facts, use a safe reasoning task clearly framed as a general reflection, not as a fact about the site.
-Return a short Arabic closing story in the optional "story" field. The story must be a warm, memorable summary of the place based only on the facts in Topic. Do not invent dialogue or historical events.
+Create a high-quality location-based cultural, tourism, and heritage challenge for the exact place and verified facts supplied in Topic.
+Generate exactly 3 stages. Use exactly three DIFFERENT interaction types from choice, logic, and sequence; do not use hotspot because no illustration or photograph is required.
+The experience must feel like a real brain activity, not a basic school quiz. Build each stage around a different mental operation:
+1) deduction or elimination using several clues,
+2) applying cultural/place knowledge to a realistic visitor scenario or matching a need to the most suitable activity,
+3) ordering, interpreting evidence, or making a reasoned decision.
+Choose the best three distinct formats based on the facts available. Do not force chronology when the facts contain no dates or sequence.
+Ground factual claims only in Topic. You may turn supplied facts into inference, classification, comparison, or practical visitor decisions, but never invent facilities, dates, people, events, opening hours, prices, or historical details.
+Raise the challenge level: plausible distractors, non-obvious answers, multi-step reasoning, and explanations that teach a useful cultural or tourism insight. Avoid trivia that can be answered by copying a phrase from the question. Each stage must test a different insight; no repeated answer, clue, scenario, or question pattern across the three stages.
+Write concise, natural Arabic. The title must name the challenge, while content must give a distinct task or scenario; never paraphrase the title or repeat the same question in both. Do not include disclaimers, app descriptions, symbolic-drawing references, or instructions about images.
+For places with limited facts, create a thoughtful applied reasoning challenge from the available facts and clearly distinguish inference from verified information. Never pad the activity with generic filler or unsupported claims.
+Return a short, memorable Arabic closing story based only on Topic in the optional "story" field.
 `,
 };
 
