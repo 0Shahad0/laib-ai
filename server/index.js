@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { testGeminiConnection } from "./ai/gemini.js";
+import experienceRoutes from "./routes/experience.routes.js";
 
 dotenv.config();
 
@@ -10,6 +11,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+app.use("/api/experiences", experienceRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({
