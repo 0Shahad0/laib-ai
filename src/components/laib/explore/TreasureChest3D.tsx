@@ -76,7 +76,7 @@ export function TreasureChest3D({
         }
 
         const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 30);
-        camera.position.set(0, 1.55, 3.45);
+        camera.position.set(0, 1.75, transparentBg ? 4.8 : 3.45);
         camera.lookAt(0, 0.45, 0);
 
         // Premium lighting
