@@ -133,7 +133,7 @@ export function ExploreScreen() {
         body: JSON.stringify({
           category: 'explore',
           interest: 'Hail heritage and cultural discovery',
-          topic: `أنشئ تجربة تفاعلية للزائر في ${selectedPlace.name}. نوع الموقع: ${selectedPlace.kind}. الحقائق الموثوقة المتاحة: ${selectedPlace.facts} حالة الوصول: ${verified ? 'تم التحقق جغرافيًا من قرب المستخدم' : 'اختيار يدوي من المستخدم دون تحقق جغرافي'}. أنشئ 3 مراحل متنوعة مناسبة للمكان، ثم قصة ختامية قصيرة مستندة حصريًا إلى الحقائق الموثوقة المذكورة. لا تخترع معلومات أو تواريخ أو تفاصيل عن الموقع. اجعل الأسئلة ممتعة وتنشّط التفكير.`,
+          topic: `المكان: ${selectedPlace.name}؛ النوع: ${selectedPlace.kind}؛ الحقائق: ${selectedPlace.facts}؛ تحقق GPS: ${verified ? 'نعم' : 'لا'}؛ المطلوب: 3 تحديات متنوعة وقصة ختامية بالعربية، مستندة حصريًا إلى الحقائق، دون اختلاق معلومات.`,
           difficulty: 'medium',
         }),
       });
