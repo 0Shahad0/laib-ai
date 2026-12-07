@@ -28,19 +28,6 @@ function StageRenderer({stage,disabled,submit,placeImage}:{stage:Stage;disabled:
  const addAtom=(atom:string)=>{if(!disabled&&atoms.length<3)setAtoms(prev=>[...prev,atom])};
  const moveItem=(from:string,to:string)=>{if(!from||from===to)return;const copy=[...order];const a=copy.indexOf(from),b=copy.indexOf(to);if(a<0||b<0)return;copy.splice(a,1);copy.splice(b,0,from);setOrder(copy)};
  if(stage.type==='hotspot')return <div className="hotspot-game">
-  <div className="hotspot-illustration">
-   {placeImage ? <><img className="hotspot-place-photo" src={placeImage.src} alt={placeImage.alt}/><span className="hotspot-illustration-label">صورة حقيقية للموقع</span><a className="hotspot-photo-credit" href={placeImage.sourceUrl} target="_blank" rel="noreferrer">الصورة: {placeImage.credit} · <span dir="ltr">{placeImage.licenseLabel}</span></a></> : <>
-    <span className="hotspot-illustration-label">رسم توضيحي رمزي · ليس صورة للموقع</span>
-    <svg viewBox="0 0 640 280" aria-hidden="true">
-     <path d="M24 238 Q130 196 232 222 Q354 178 616 232 L616 270 L24 270Z" className="hotspot-hill"/>
-     <path d="M150 224 L150 142 L206 142 L206 112 L250 112 L250 142 L296 142 L296 224Z" className="hotspot-fort"/>
-     <path d="M164 142 L164 113 L192 113 L192 142 M218 112 L218 86 L240 86 L240 112 M264 142 L264 120 L284 120 L284 142" className="hotspot-tower"/>
-     <path d="M150 142 L296 142 M176 169 L190 169 M218 169 L232 169 M260 169 L274 169" className="hotspot-detail"/>
-     <path d="M222 224 L222 190 Q222 176 236 176 Q250 176 250 190 L250 224" className="hotspot-gate"/>
-     <circle cx="480" cy="65" r="25" className="hotspot-sun"/>
-    </svg>
-   </>}
-  </div>
   <div className="hotspot-options" aria-label="اختر الإجابة الصحيحة">
    {stage.options.map((option,i)=><button key={option} type="button" disabled={disabled} className={`hotspot-option ${selected===option?'selected':''}`} onClick={()=>{setSelected(option);submit(option)}}><span>{i+1}</span>{option}</button>)}
   </div>
