@@ -19,23 +19,26 @@ export function ChestScene({stage,stageIndex,feedback,solved,onAnswer,onNext,isL
  function beginSearch(){setOpening(false);setSearching(true)}
  function revealChest(){setSearching(false);setOpening(true)}
  return <div className="laib-chest-scene">
-  <div className="laib-chest-viewport" style={{position:'relative',overflow:'hidden',minHeight:720}}>
+  <div className="laib-chest-viewport">
    {camera&&<video ref={video} autoPlay playsInline muted className="laib-camera-feed"/>}
    <TreasureChest3D isOpen={opening} transparentBg={camera} className="laib-chest-model"/>
-   {!opening&&!searching&&<div style={{position:'absolute',inset:'auto 12px 12px',display:'flex',justifyContent:'center',pointerEvents:'none'}}><span className="small-note" style={{background:'#101722dd',padding:'8px 12px',borderRadius:12}}>الصندوق {stage.id.replace('e','')} · {camera?'وجّه الكاميرا نحو الصندوق':'فعّل الكاميرا لبدء البحث'}</span></div>}
-   {searching&&<div style={{position:'absolute',inset:0,zIndex:3,display:'grid',placeItems:'center',background:'#080d18aa',padding:24}}><div className="text-center"><Search size={34}/><h3>ابحث عن الصندوق التالي</h3><p>حرّك الكاميرا حولك، ثم اضغط عند العثور على الصندوق.</p><button className="button button-primary" disabled={pending} onClick={revealChest}>وجدت الصندوق · افتحه</button></div></div>}
-   {opening&&<div style={{position:'absolute',inset:'auto 20px 20px',zIndex:3,padding:'24px 26px',borderRadius:18,background:'#101722f5',border:'1px solid #d9a441',color:'white',maxHeight:'48%',overflowY:'auto',boxShadow:'0 16px 50px #0008'}}>
-    <span className="eyebrow">كنز مكتشف · {stage.title}</span><h3 style={{margin:'8px 0'}}>{stage.content}</h3>
-    <div className="answer-grid">{stage.options.map((option,i)=><button key={option} className="answer-option" disabled={solved} onClick={()=>onAnswer(option)}><span className="option-letter">{String.fromCharCode(65+i)}</span>{option}</button>)}</div>
-    {feedback&&<div role="status" className={`feedback ${feedback}`} style={{marginTop:12}}><div><h3>{feedback==='correct'?'إجابة صحيحة!':'حاول مرة أخرى'}</h3><p>{stage.explanation}</p></div></div>}
-    {solved&&<button className="button button-primary" style={{marginTop:12,width:'100%'}} onClick={isLast?onNext:onNext}>{isLast?'اكشف الكنز الأخير والنتيجة':'ابحث عن الصندوق التالي'} <Search size={17}/></button>}
-   </div>}
+   {!opening&&!searching&&<div className="chest-camera-hint">الصندوق {stageIndex+1} · حرّك الكاميرا حولك ثم افتح الصندوق</div>}
+   {searching&&<div className="chest-search-overlay"><div className="text-center"><Search size={34}/><h3>ابحث عن الصندوق التالي</h3><p>وجّه الكاميرا إلى مكان مختلف، ولفّ حولك للعثور على الصندوق التالي، ثم افتحه.</p><button type="button" className="button button-primary" onClick={revealChest}><Sparkles size={17}/> وجدت الصندوق · افتحه</button></div></div>}
   </div>
-  <div className="game-actions" style={{marginTop:20}}>
-   {opening&&!solved&&<button className="button button-secondary" onClick={beginSearch}><LockKeyhole size={17}/> إغلاق الصندوق</button>}
-   {searching&&<span className="small-note">وجّه الكاميرا حولك، ثم اضغط عند العثور على الصندوق لفتحه</span>}
+  {opening&&<section className="chest-question-panel" aria-live="polite">
+   <div className="chest-question-heading"><span className="eyebrow">كنز مكتشف · الصندوق {stageIndex+1}</span><h3>{stage.title}</h3></div>
+   <p className="chest-question">{stage.content}</p>
+   <div className="answer-grid">{stage.options.map((option,i)=><button type="button" key={option} className="answer-option" disabled={solved} onClick={()=>onAnswer(option)}><span className="option-letter">{String.fromCharCode(65+i)}</span>{option}</button>)}</div>
+   {feedback&&<div role="status" className={`feedback ${feedback}`}><div><h3>{feedback==='correct'?'إجابة صحيحة!':'حاول مرة أخرى'}</h3><p>{stage.explanation}</p></div></div>}
+   {solved&&<button type="button" className="button button-primary chest-next-button" onClick={onNext}>{isLast?'إنهاء المغامرة وعرض النتيجة':'انتقل للبحث عن الصندوق التالي'} <Search size={17}/></button>}
+  </section>}
+  <div className="chest-controls">
+   {!opening&&!searching&&<button type="button" className="button button-primary" onClick={revealChest}><Sparkles size={18}/> افتح الصندوق واكشف اللغز</button>}
+   {opening&&!solved&&<button type="button" className="button button-secondary" onClick={beginSearch}><LockKeyhole size={17}/> أغلق الصندوق</button>}
+   {searching&&<span className="small-note">حرّك الكاميرا للبحث عن الصندوق التالي</span>}
   </div>
-  <p className="small-note">الكاميرا تعمل تلقائيًا طوال المغامرة. الصندوق مجسم فوق معاينة الكاميرا، وليس مثبتًا مكانيًا بتقنية تتبع المواقع.</p>
+  {pending&&<p className="small-note">جارٍ تشغيل الكاميرا…</p>}
   {message&&<p role="status" className="small-note">{message}</p>}
+  <p className="small-note chest-camera-note">الكاميرا تعمل تلقائيًا. الصندوق مجسم تفاعلي فوق معاينة الكاميرا، وليس مثبتًا مكانيًا بتقنية تتبع الواقع المعزز.</p>
  </div>
 }
