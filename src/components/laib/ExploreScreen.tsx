@@ -14,7 +14,6 @@ type ExplorePlace = {
   longitude: number;
   radius: number;
   facts: string;
-  image?: { src: string; alt: string; credit: string; sourceUrl: string; licenseLabel: string; licenseUrl: string };
 };
 
 const HAIL_PLACES: ExplorePlace[] = [
@@ -23,7 +22,6 @@ const HAIL_PLACES: ExplorePlace[] = [
     name: 'قلعة أعيرف',
     kind: 'معلم تاريخي',
     description: 'قلعة حجرية وطينية فوق مرتفع يطل على مدينة حائل.',
-    image: { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/قلعة%20عيرف.jpg?width=1280', alt: 'صورة حقيقية لقلعة أعيرف في حائل', credit: 'هيئة التراث', sourceUrl: 'https://commons.wikimedia.org/wiki/File:قلعة_عيرف.jpg', licenseLabel: 'إذن إعادة استخدام موثق عبر Wikimedia Commons', licenseUrl: 'https://commons.wikimedia.org/wiki/File:قلعة_عيرف.jpg' },
     latitude: 27.51711,
     longitude: 41.70332,
     radius: 250,
@@ -34,7 +32,6 @@ const HAIL_PLACES: ExplorePlace[] = [
     name: 'قصر القشلة',
     kind: 'موقع تراثي',
     description: 'مبنى تراثي من الطراز النجدي في قلب مدينة حائل.',
-    image: { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/قصر%20القشلة.jpg?width=1280', alt: 'صورة حقيقية لقصر القشلة في حائل', credit: 'هيئة التراث', sourceUrl: 'https://commons.wikimedia.org/wiki/File:قصر_القشلة.jpg', licenseLabel: 'إذن إعادة استخدام موثق عبر Wikimedia Commons', licenseUrl: 'https://commons.wikimedia.org/wiki/File:قصر_القشلة.jpg' },
     latitude: 27.51906,
     longitude: 41.69442,
     radius: 250,
@@ -45,7 +42,6 @@ const HAIL_PLACES: ExplorePlace[] = [
     name: 'أبراج قصر برزان',
     kind: 'موقع تاريخي',
     description: 'أبراج متبقية من قصر برزان التاريخي في وسط حائل.',
-    image: { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/برزان.jpg?width=1280', alt: 'صورة حقيقية لبقايا قصر برزان في حائل', credit: 'هيئة التراث', sourceUrl: 'https://commons.wikimedia.org/wiki/File:برزان.jpg', licenseLabel: 'إذن إعادة استخدام موثق عبر Wikimedia Commons', licenseUrl: 'https://commons.wikimedia.org/wiki/File:برزان.jpg' },
     latitude: 27.52493,
     longitude: 41.70514,
     radius: 250,
