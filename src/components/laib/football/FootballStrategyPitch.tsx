@@ -1,3 +1,4 @@
+import {ExperienceFeedback} from '../Feedback';
 import {useAssistantContext} from '../assistant/context'
 import { useState } from "react";
 import { CheckCircle2, XCircle, RotateCcw, ArrowLeft, Trophy } from "lucide-react";
@@ -93,6 +94,7 @@ export function FootballStrategyPitch({
           <RotateCcw className="h-4 w-4" />
           إعادة السيناريوهات
         </button>
+        <ExperienceFeedback/>
       </div>
     );
   }
