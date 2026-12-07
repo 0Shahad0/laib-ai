@@ -47,7 +47,7 @@ export async function handleExperienceGeneration(req, res, env) {
       "AI_CONFIGURATION_ERROR",
       "OPENAI_API_KEY_MISSING",
     ].includes(error.message);
-    const invalid = error.message === "AI_INVALID_JSON" || error.message === "AI_INVALID_BLUEPRINT";
+    const invalid = ["AI_INVALID_JSON", "AI_INVALID_BLUEPRINT", "AI_EMPTY_RESPONSE", "AI_INCOMPLETE_RESPONSE"].includes(error.message);
 
     console.error("[laib-experiences] generation failed:", error.message);
     res.statusCode = unavailable ? 503 : invalid ? 502 : 500;
