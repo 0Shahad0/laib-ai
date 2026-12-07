@@ -175,3 +175,25 @@
 .tone-explore .map-stop{cursor:default}
 @media(max-width:760px){.hail-place-grid{grid-template-columns:1fr 1fr}.hail-selected-place{align-items:stretch;flex-direction:column}.hail-selected-place .button{width:100%}}
 @media(max-width:480px){.hail-place-grid{grid-template-columns:1fr}.hail-place-card{min-height:0}.hail-place-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Explore polish: consistent lavender route and readable responsive answer cards */
+.tone-explore .adventure-map:before{border-top-color:color-mix(in oklch,var(--lavender) 72%,transparent)}
+.tone-explore .map-stop>svg{color:var(--lavender);border-color:color-mix(in oklch,var(--lavender) 45%,var(--border))}
+.tone-explore .map-stop.current>svg{border-color:var(--lavender);box-shadow:0 0 0 5px color-mix(in oklch,var(--lavender) 12%,transparent)}
+.tone-explore .progress-track>i{background:var(--lavender)}
+.tone-explore .game-meta b{color:var(--lavender)}
+.tone-explore .answer-grid{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:900px;gap:14px}
+.tone-explore .answer-option{min-width:0;min-height:76px;height:auto;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.65;padding:16px 18px;align-items:center}
+.tone-explore .answer-option>*{min-width:0}
+.tone-explore .draggable-row{min-width:0;gap:12px;padding:16px;align-items:center}
+.tone-explore .draggable-row strong{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.7;font-size:clamp(14px,1.5vw,17px)}
+.tone-explore .timeline-index{flex:0 0 auto}
+@media(max-width:760px){
+ .tone-explore .answer-grid{grid-template-columns:1fr}
+ .tone-explore .answer-option{min-height:58px;padding:13px 14px}
+ .tone-explore .adventure-map{gap:clamp(18px,7vw,54px)}
+ .tone-explore .map-stop>span{max-width:100px;text-align:center}
+ .tone-explore .draggable-row{gap:8px;padding:12px}
+ .tone-explore .draggable-row strong{font-size:13px}
+}
