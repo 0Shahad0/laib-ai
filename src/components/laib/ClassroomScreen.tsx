@@ -1,6 +1,6 @@
 import { useAssistantContext } from './assistant/context'
 import { useState } from 'react';
-import { Sparkles, Monitor, Users, FlaskConical, BookOpen } from 'lucide-react';
+import { Sparkles, Monitor, Users, FlaskConical, BookOpen, Calculator } from 'lucide-react';
 import { RouteHeading, DemoLabel } from './Layout';
 import { AtomArt } from './Artwork';
 import { Generation, GameExperience } from './Experience';
@@ -63,8 +63,8 @@ export function ClassroomScreen() {
               <button type="button" aria-pressed={subject === 'history'} className={subject === 'history' ? 'selected' : ''} onClick={() => { setSubject('history'); setLesson('محطات من التاريخ السعودي'); }}>
                 <BookOpen /><strong>التاريخ</strong><span>رحلة عبر الزمن</span>
               </button>
-              <button type="button" aria-pressed={subject === 'sports'} className={subject === 'sports' ? 'selected' : ''} onClick={() => { setSubject('sports'); setLesson('توزيع اللاعبين والتمركز'); }}>
-                <Users /><strong>الرياضة</strong><span>كن المدرب داخل الملعب</span>
+              <button type="button" aria-pressed={subject === 'math'} className={subject === 'math' ? 'selected' : ''} onClick={() => { setSubject('math'); setLesson('العمليات الحسابية'); }}>
+                <Calculator /><strong>الرياضيات</strong><span>حلّها بالتفكير والمنطق</span>
               </button>
             </div>
             <label htmlFor="lesson">عنوان الدرس</label>
