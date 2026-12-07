@@ -41,11 +41,13 @@ If Interest is "science":
 - For a water lesson, include exactly one molecule stage where learners assemble two hydrogen atoms and one oxygen atom; answer "H,H,O". Use the remaining stages as a mix of choice and logic stages that test different concepts about the requested lesson.
 - For any other science lesson, do not use the water molecule stage. Use a mix of choice and logic stages with hands-on, concrete classroom tasks.
 - Ensure every question and activity is directly about the requested lesson, not generic science trivia.
-If Interest is "sports":
-- Use football stages only.
-- Each stage must be a different tactical scenario. The learner acts as coach and chooses the player, position, or tactical move that solves the situation.
-- Options must be concise and the answer must exactly match one option.
-- Vary formation, passing, defending, and positioning situations where relevant to the requested lesson.
+If Interest is "math":
+- Create mathematical thinking activities directly about the requested lesson, not sports or generic trivia.
+- Use a varied mix of logic and choice stages. Use short calculations, number patterns, estimation, spatial reasoning, or practical word problems only when they fit the lesson and grade.
+- Each stage must test a different mathematical skill; avoid repeating the same operation or question pattern.
+- Make learners reason, compare, calculate, or discover a pattern rather than simply recall a definition.
+- Keep numbers and wording clear, age-appropriate, and solvable without a calculator unless the lesson explicitly requires one.
+- Ensure every problem has exactly one correct answer, and the answer exactly matches one option.
 If Interest is "history":
 - Use a mix of sequence and choice stages.
 - Sequence stages ask learners to arrange the provided events in the correct order; choice stages test a different fact or consequence from the same lesson.
