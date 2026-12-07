@@ -14,6 +14,7 @@ type ExplorePlace = {
   longitude: number;
   radius: number;
   facts: string;
+  image: { src: string; alt: string; credit: string; sourceUrl: string; licenseLabel: string; licenseUrl: string };
 };
 
 const HAIL_PLACES: ExplorePlace[] = [
@@ -49,6 +50,17 @@ const HAIL_PLACES: ExplorePlace[] = [
     longitude: 41.70514,
     radius: 250,
     facts: 'بدأ بناء قصر برزان التاريخي في حائل عام 1808م في عهد الأمير محمد بن عبد المحسن آل علي. لم يبق من القصر إلا أجزاء وأبراج؛ لذلك صفه بوصفه موقعًا تاريخيًا متبقيًا ولا توحِ بأن القصر كامل قائم اليوم. لا تخترع تفاصيل إضافية.',
+  },
+  {
+    id: 'cultural-house',
+    name: 'بيت الثقافة – مكتبة حائل العامة',
+    kind: 'مركز ثقافي ومكتبة عامة',
+    description: 'مساحة ثقافية في حائل تضم المكتبة وبرامج وفعاليات ثقافية وتعليمية.',
+    image: { src: 'https://pbs.twimg.com/media/HB2PT7rW0AA2l-B.jpg', alt: 'الواجهة الخارجية لبيت الثقافة ومكتبة حائل العامة', credit: 'ثقافي وفنون حائل', sourceUrl: 'https://x.com/SASCA_HIL', licenseLabel: 'مصدر الصورة', licenseUrl: 'https://x.com/SASCA_HIL' },
+    latitude: 27.4823537,
+    longitude: 41.7056153,
+    radius: 250,
+    facts: 'بيت الثقافة – مكتبة حائل العامة في مدينة حائل. المكان يضم مكتبة ومساحة للطفل ومسرحًا، ويستضيف برامج وفعاليات ثقافية وتعليمية. استخدم هذه المعلومات فقط في التحديات، ولا تخترع أسماء قاعات أو مواعيد أو تفاصيل عن المبنى.',
   },
 ];
 
