@@ -9,8 +9,10 @@ Allowed stage types:
 Every stage must contain:
 id, type, title, content, options, answer, points, explanation.
 
-The answer must exactly match one of the options,
-except molecule stages, where the answer must be "H,H,O".
+For logic, football, and choice stages, the answer must exactly match one option.
+For sequence stages, the answer must contain every option exactly once,
+joined with the "|" character, in the correct order.
+For molecule stages, the answer must be "H,H,O".
 
 Never create unsupported stage types.
 Never include React, HTML, CSS, JavaScript, or executable code.
