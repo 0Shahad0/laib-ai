@@ -34,7 +34,9 @@ export async function generateBlueprint(preferences, env = process.env) {
   for (let attempt = 1; attempt <= MAX_GENERATION_ATTEMPTS; attempt += 1) {
     let result;
     try {
-      result = await generateAIResponse(prompt, env);
+      result = await generateAIResponse(prompt, env, {
+        maxOutputTokens: preferences.category === "explore" ? 2200 : 4000,
+      });
       lastModel = result.model;
     } catch (error) {
       lastFailure = error.message;
