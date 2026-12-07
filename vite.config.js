@@ -6,13 +6,17 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig(({ mode }) => ({
-  plugins: [{
-    name: 'laib-api-dev',
-    configureServer(server) {
-      const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env }
-      server.middlewares.use('/api/laib-feedback', (req, res) => handleFeedback(req, res, env))
-      server.middlewares.use('/api/laib-assistant', (req, res) => handleAssistant(req, res, env))
-      server.middlewares.use('/api/experiences/generate', (req, res) => handleExperienceGeneration(req, res, env))
+  plugins: [
+    {
+      name: 'laib-api-dev',
+      configureServer(server) {
+        const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env }
+        server.middlewares.use('/api/laib-feedback', (req, res) => handleFeedback(req, res, env))
+        server.middlewares.use('/api/laib-assistant', (req, res) => handleAssistant(req, res, env))
+        server.middlewares.use('/api/experiences/generate', (req, res) => handleExperienceGeneration(req, res, env))
+      },
     },
-  }, react(), tailwindcss()],
+    react(),
+    tailwindcss(),
+  ],
 }))

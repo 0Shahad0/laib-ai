@@ -35,7 +35,7 @@ const PROBLEM_CARDS = [
 
 const ARCHITECTURE_STEPS = [
   { labelEn: "User Context", labelAr: "سياق المستخدم", icon: UserCheck, tone: "border-border text-foreground" },
-  { labelEn: "Gemini AI", labelAr: "توليد ذكي", icon: Sparkles, tone: "border-classroom/50 text-classroom" },
+  { labelEn: "OpenAI AI", labelAr: "توليد ذكي", icon: Sparkles, tone: "border-classroom/50 text-classroom" },
   { labelEn: "Game Blueprint", labelAr: "مخطط التجربة", icon: FileCode2, tone: "border-explore/50 text-explore" },
   { labelEn: "Experience Engine", labelAr: "محرك لَعِب", icon: Cpu, tone: "border-move/60 text-move laib-glow-lime" },
   { labelEn: "Playable Experience", labelAr: "تجربة تفاعلية", icon: Gamepad2, tone: "border-move bg-move/15 text-move" },
