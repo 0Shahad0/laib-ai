@@ -245,7 +245,7 @@ export function ExploreScreen() {
       ) : mode === 'error' ? (
         <Generation error={generationError} onRetry={startAdventure} />
       ) : blueprint ? (
-        <GameExperience key={blueprint.id} blueprint={blueprint} onExit={() => setMode('discover')} />
+        <GameExperience key={blueprint.id} blueprint={blueprint} placeImage={selectedPlace?.image} onExit={() => setMode('discover')} />
       ) : null}
     </main>
   );
