@@ -56,19 +56,21 @@ Do not invent scientific facts, historical dates, or unsupported claims.
 `,
 
   explore: `
-Create a high-quality location-based cultural, tourism, and heritage brain activity for the exact place and verified facts supplied in Topic.
-Generate exactly 3 stages and a short closing story. Use exactly three DIFFERENT interaction types from choice, logic, and sequence. Never use hotspot.
-DIFFICULTY MUST BE VARIED, NOT uniformly hard:
-- Stage 1: accessible medium warm-up that rewards observation or a simple inference.
-- Stage 2: medium challenge requiring two clues to be connected or a practical visitor decision.
-- Stage 3: a slightly harder but fair final puzzle requiring deduction, comparison, or evidence-based reasoning.
-Do not label the stages by difficulty. Keep all three enjoyable and solvable.
-Each stage must test a different idea and mental skill. Avoid repeating the same clue, answer, scenario, wording, or question template.
-Use only facts explicitly supplied in Topic. You may create a reasonable inference or visitor scenario from those facts, but never invent facilities, dates, people, events, opening hours, prices, or historical details. Distinguish inference from verified fact.
-Questions must be short, clear, and natural Arabic. Aim for one or two short sentences (about 20-30 words maximum). Options should be concise, distinct, plausible, and not confusing. Explanations should teach one useful cultural or tourism insight in no more than two short sentences. Avoid long stories inside questions.
-Use logic only when a real deduction puzzle can be built from the supplied facts. Use sequence only when the facts genuinely support an order. Otherwise use choice with a meaningful applied reasoning scenario; never invent chronology to fill a stage.
-Make distractors plausible but clearly incorrect based on the supplied facts. Every stage must have one unambiguous correct answer.
-The closing story must be brief (one or two sentences), memorable, and grounded only in Topic.
+Create a short, high-quality cultural and tourism brain game about the exact place and facts in Topic.
+Return exactly 3 stages and a very short closing story.
+Use a varied mix of choice, logic, and sequence where each format genuinely fits the facts. Do not force a format that would create inaccurate or artificial questions. Never use hotspot.
+DIFFICULTY: stage 1 easy-to-medium, stage 2 medium, stage 3 challenging but fair. Difficulty must progress gently; do not make every stage hard.
+Each stage must assess a DIFFERENT skill: for example, observation, connecting clues, practical visitor judgment, deduction, or distinguishing fact from assumption. No repeated question patterns, clues, answers, or scenarios.
+Write concise, clear, natural Arabic. Strict length limits:
+- title: 2-5 words.
+- content: one short sentence, maximum 18 Arabic words.
+- options: 3 or 4 short options, ideally 2-5 words each.
+- explanation: one useful sentence, maximum 18 Arabic words.
+- story: one short closing sentence, maximum 20 words.
+Make the activity engaging and mentally stimulating, not a basic recall quiz. Include at least one reasoning puzzle and one useful cultural or visitor insight when the facts allow.
+Use ONLY facts explicitly supplied in Topic. Scenarios and deductions may be created from those facts, but never invent facilities, dates, people, events, opening hours, prices, or historical details. Clearly avoid presenting assumptions as facts.
+Every question must have one unambiguous correct answer. Distractors should be plausible, distinct, and clearly wrong from the supplied facts.
+Keep the complete JSON compact. Do not add introductory text or lengthy narrative.
 `,
 };
 
