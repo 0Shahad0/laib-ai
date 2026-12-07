@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const StageSchema = z.object({
   id: z.string().min(1).max(50),
-  type: z.enum(["logic", "football", "molecule", "sequence", "choice"]),
+  type: z.enum(["logic", "football", "molecule", "sequence", "choice", "hotspot"]),
   title: z.string().min(2).max(100),
   content: z.string().min(5).max(500),
   options: z.array(z.string().min(1).max(150)).min(2).max(5),
