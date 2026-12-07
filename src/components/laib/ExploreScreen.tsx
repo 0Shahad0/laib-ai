@@ -1,17 +1,32 @@
 import {useAssistantContext} from './assistant/context'
 import { useState } from 'react';
-import { Compass, MapPin, ArrowUpLeft, ShieldCheck, LockKeyhole, Check, Navigation, ArrowRight } from 'lucide-react';
+import { Compass, MapPin, ArrowUpLeft, ShieldCheck, LockKeyhole, Check, Navigation, ArrowRight, Building2, Camera } from 'lucide-react';
 import { RouteHeading, DemoLabel } from './Layout';
 import { ChestArt } from './Artwork';
 import { GameExperience, Generation } from './Experience';
 import type { Blueprint } from '../../mocks/blueprints';
+
+const EXPLORE_SPOTS = {
+  ground: [
+    { id: 'ground-reception', name: 'منطقة الاستقبال', image: 'ground-reception.jpg' },
+    { id: 'ground-cubes', name: 'المكعبات', image: 'ground-cubes.jpg' },
+    { id: 'ground-wall', name: 'الجدار', image: 'ground-wall.jpg' },
+  ],
+  basement: [
+    { id: 'basement-welcome1', name: 'منطقة الترحيب 1', image: 'basement-welcome1.jpg' },
+    { id: 'basement-welcome2', name: 'منطقة الترحيب 2', image: 'basement-welcome2.jpg' },
+    { id: 'basement-welcome3', name: 'منطقة الترحيب 3', image: 'basement-welcome3.jpg' },
+    { id: 'basement-youth1', name: 'منطقة الشباب 1', image: 'basement-youth1.jpg' },
+    { id: 'basement-youth2', name: 'منطقة الشباب 2', image: 'basement-youth2.jpg' },
+  ],
+} as const;
 
 export function ExploreScreen() {
   const [mode, setMode] = useState<'location' | 'intro' | 'loading' | 'game' | 'error'>('location');
   const [permission, setPermission] = useState<'idle' | 'pending' | 'denied' | 'nearby' | 'outside' | 'unavailable'>('idle');
   const [demo, setDemo] = useState(false);
   const [blueprint, setBlueprint] = useState<Blueprint | null>(null);
-  const [generationError, setGenerationError] = useState('');
+  const [generationError, setGenerationError] = useState('');\n  const [floor, setFloor] = useState<'ground' | 'basement'>('ground');\n  const [selectedSpot, setSelectedSpot] = useState('');
 
   useAssistantContext('explore', { mode, permission, demo });
 
@@ -48,7 +63,7 @@ export function ExploreScreen() {
         body: JSON.stringify({
           category: 'explore',
           interest: 'fictional cultural treasure adventure',
-          topic: 'سر بيت الثقافة: مغامرة خيالية من ثلاثة صناديق، كنز الحكايات والألوان والذاكرة. لا تنسب أي معلومة أو لغز إلى مكان حقيقي.',
+          topic: `مغامرة بيت الثقافة في حائل، الدور ${floor === 'ground' ? 'الأرضي G' : 'القبو B'}، الموقع المختار ${EXPLORE_SPOTS[floor].find(spot => spot.id === selectedSpot)?.name || selectedSpot}. أنشئ ثلاثة ألغاز اختيار من متعدد مستوحاة من فكرة الاستكشاف الثقافي، دون اختلاق معلومات واقعية عن المبنى أو وصف الموقع المختار كحقيقة غير متحققة.`,
           difficulty: 'medium',
         }),
       });
