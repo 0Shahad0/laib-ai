@@ -64,7 +64,17 @@ export async function createOpenAIResponse({
 
   const data = await response.json();
   const text = extractOutputText(data);
-  if (!text) throw new Error("AI_EMPTY_RESPONSE");
+
+  if (!text) {
+    const reason = data.incomplete_details?.reason;
+    console.warn("[laib-openai] empty response:", data.status || "unknown", reason || "no output");
+    throw new Error(reason === "max_output_tokens" ? "AI_INCOMPLETE_RESPONSE" : "AI_EMPTY_RESPONSE");
+  }
+
+  if (data.status === "incomplete") {
+    console.warn("[laib-openai] incomplete response:", data.incomplete_details?.reason || "unknown");
+    throw new Error("AI_INCOMPLETE_RESPONSE");
+  }
 
   return { text, model };
 }
@@ -73,7 +83,7 @@ export async function generateAIResponse(prompt, env = process.env) {
   return createOpenAIResponse({
     instructions: "You generate valid, useful content for the LA'IB learning and play platform. Follow the user's task exactly. Return a JSON object only.",
     input: prompt,
-    maxOutputTokens: 2400,
+    maxOutputTokens: 4000,
     jsonOutput: true,
     env,
   });
