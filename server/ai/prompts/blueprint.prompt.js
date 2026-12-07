@@ -54,12 +54,11 @@ Do not invent scientific facts, historical dates, or unsupported claims.
 `,
 
   explore: `
-Create a fictional cultural treasure adventure.
-Generate exactly 3 stages.
-Use choice stages only.
-Each stage represents one treasure chest.
-Keep the adventure fictional.
-Do not claim that fictional riddles or objects are real facts about Bayt Althaqafa.
+Create a location-based cultural and heritage discovery experience for the exact place and facts supplied in Topic.
+Generate exactly 3 stages. Use a varied mix of choice, logic, and sequence stages where appropriate; do not use camera, treasure chest, or fictional map mechanics.
+Every question, answer, and explanation must be relevant to the selected place and grounded only in the verified facts supplied in Topic. Do not add dates, people, architectural details, events, access rules, or claims that are not in Topic.
+Make the activities mentally engaging and varied: include observation or inference, a knowledge question, and a reasoning or ordering challenge when the supplied facts support them. If a challenge cannot be grounded in the supplied facts, use a safe reasoning task clearly framed as a general reflection, not as a fact about the site.
+Return a short Arabic closing story in the optional "story" field. The story must be a warm, memorable summary of the place based only on the facts in Topic. Do not invent dialogue or historical events.
 `,
 };
 
@@ -92,11 +91,12 @@ STAGE RULES:
 ${STAGE_RULES}
 
 BLUEPRINT FORMAT:
-Return one JSON object with exactly these fields:
+Return one JSON object with these fields:
 {
   "id": "unique-id",
   "title": "Experience title",
   "category": "${category}",
+  "story": "Optional closing story for Explore; omit for other categories.",
   "stages": [
     {
       "id": "stage-1",
@@ -115,7 +115,7 @@ IMPORTANT:
 - Return valid JSON only.
 - Do not use Markdown code fences.
 - Do not add text before or after the JSON.
-- Use Arabic for titles, content, options, and explanations.
+- Use Arabic for titles, content, options, explanations, and story.
 - Keep stage IDs unique.
 - Keep answers consistent with their options.
 - Award integer points between 1 and 100.
