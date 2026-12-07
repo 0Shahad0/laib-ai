@@ -5,7 +5,7 @@ import { readBody } from "../assistant/service.js";
 const GenerateRequestSchema = z.object({
   category: z.enum(["move", "classroom", "explore"]),
   interest: z.string().trim().min(1).max(100).default("general"),
-  topic: z.string().trim().max(150).default(""),
+  topic: z.string().trim().max(500).default(""),
   difficulty: z.enum(["easy", "medium", "hard"]).default("medium"),
 }).strict();
 
