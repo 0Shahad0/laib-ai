@@ -26,7 +26,9 @@ export function ExploreScreen() {
   const [permission, setPermission] = useState<'idle' | 'pending' | 'denied' | 'nearby' | 'outside' | 'unavailable'>('idle');
   const [demo, setDemo] = useState(false);
   const [blueprint, setBlueprint] = useState<Blueprint | null>(null);
-  const [generationError, setGenerationError] = useState('');\n  const [floor, setFloor] = useState<'ground' | 'basement'>('ground');\n  const [selectedSpot, setSelectedSpot] = useState('');
+  const [generationError, setGenerationError] = useState('');
+  const [floor, setFloor] = useState<'ground' | 'basement'>('ground');
+  const [selectedSpot, setSelectedSpot] = useState('');
 
   useAssistantContext('explore', { mode, permission, demo });
 
