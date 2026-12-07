@@ -32,8 +32,27 @@ export async function generateBlueprint(preferences, env = process.env) {
   let lastModel = null;
 
   for (let attempt = 1; attempt <= MAX_GENERATION_ATTEMPTS; attempt += 1) {
-    const result = await generateAIResponse(prompt, env);
-    lastModel = result.model;
+    let result;
+    try {
+      result = await generateAIResponse(prompt, env);
+      lastModel = result.model;
+    } catch (error) {
+      lastFailure = error.message;
+      const retryable = ["AI_EMPTY_RESPONSE", "AI_INCOMPLETE_RESPONSE"].includes(error.message);
+      console.warn(
+        `[laib-experiences] generation response failed on attempt ${attempt}/${MAX_GENERATION_ATTEMPTS}: ${error.message}`
+      );
+
+      if (retryable && attempt < MAX_GENERATION_ATTEMPTS) {
+        prompt = buildRepairPrompt(
+          originalPrompt,
+          "- The previous generation returned no complete JSON content. Generate the full blueprint and ensure the response is complete."
+        );
+        continue;
+      }
+
+      throw error;
+    }
 
     let parsedResponse;
     try {
