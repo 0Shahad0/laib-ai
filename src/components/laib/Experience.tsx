@@ -25,17 +25,17 @@ function StageRenderer({stage,disabled,submit}:{stage:Stage;disabled:boolean;sub
  const [order,setOrder]=useState(stage.options);
  const [selected,setSelected]=useState('');
  const [dragged,setDragged]=useState('');
- const [dropMessage,setDropMessage]=useState('اسحب العناصر إلى مساحة النشاط');
+ const [draggedAtom,setDraggedAtom]=useState('');
  const addAtom=(atom:string)=>{if(!disabled&&atoms.length<3)setAtoms(prev=>[...prev,atom])};
  const moveItem=(from:string,to:string)=>{if(!from||from===to)return;const copy=[...order];const a=copy.indexOf(from),b=copy.indexOf(to);if(a<0||b<0)return;copy.splice(a,1);copy.splice(b,0,from);setOrder(copy)};
  if(stage.type==='molecule')return <div className="molecule-game interactive-lab">
-  <div className="lab-bottle"><div className="bottle-cap"/><div className="bottle-glass"><div className="bottle-water"><span>H₂O</span></div></div><span className="lab-bottle-label">قارورة ماء</span></div>
-  <div className="experiment-zone" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const atom=e.dataTransfer.getData('text/laib-atom');if(atom)addAtom(atom)}}>
+  <div className="lab-bottle"><div className="bottle-cap"/><div className="bottle-glass"><div className="bottle-water"><span>ماء</span></div></div><span className="lab-bottle-label">قارورة ماء</span></div>
+  <div className="experiment-zone" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const atom=e.dataTransfer.getData('text/laib-atom')||draggedAtom;if(atom)addAtom(atom);setDraggedAtom('')}} onTouchEnd={()=>{if(draggedAtom){addAtom(draggedAtom);setDraggedAtom('')}}}>
    <span className="experiment-label">اسحب الذرات إلى مساحة تركيب الجزيء</span>
    <div className="molecule-slots">{[0,1,2].map(n=><button key={n} draggable={!disabled&&Boolean(atoms[n])} onDragStart={e=>e.dataTransfer.setData('text/laib-atom',atoms[n]||'')} disabled={disabled||!atoms[n]} className={`atom-slot ${atoms[n]==='O'?'oxygen':'hydrogen'}`} aria-label={`إزالة الذرة ${n+1}`} onClick={()=>setAtoms(prev=>prev.filter((_,i)=>i!==n))}>{atoms[n]||'+'}</button>)}</div>
-   <span dir="ltr" className="formula">{atoms.length?atoms.join(' · '):'H₂O'}</span>
+   <span dir="ltr" className="formula">{atoms.length?atoms.join(' · '):'ابدأ ببناء الجزيء'}</span>
   </div>
-  <div className="atom-controls"><button draggable={!disabled} onDragStart={e=>e.dataTransfer.setData('text/laib-atom','H')} disabled={disabled||atoms.length>=3} className="atom-picker hydrogen" onClick={()=>addAtom('H')}>H <span>اسحب الهيدروجين</span></button><button draggable={!disabled} onDragStart={e=>e.dataTransfer.setData('text/laib-atom','O')} disabled={disabled||atoms.length>=3} className="atom-picker oxygen" onClick={()=>addAtom('O')}>O <span>اسحب الأكسجين</span></button></div>
+  <div className="atom-controls"><button draggable={!disabled} onDragStart={e=>e.dataTransfer.setData('text/laib-atom','H')} onTouchStart={()=>setDraggedAtom('H')} disabled={disabled||atoms.length>=3} className="atom-picker hydrogen" onClick={()=>addAtom('H')}>H <span>اسحب الهيدروجين</span></button><button draggable={!disabled} onDragStart={e=>e.dataTransfer.setData('text/laib-atom','O')} onTouchStart={()=>setDraggedAtom('O')} disabled={disabled||atoms.length>=3} className="atom-picker oxygen" onClick={()=>addAtom('O')}>O <span>اسحب الأكسجين</span></button></div>
   <div className="game-actions"><button className="button button-primary" disabled={disabled||atoms.length!==3} onClick={()=>submit([...atoms].sort().join(','))}>اختبر الجزيء</button><button className="text-button" disabled={disabled} onClick={()=>setAtoms([])}><RotateCcw size={16}/> إفراغ المساحة</button></div>
   <p className="small-note">يمكنك سحب الذرات أو الضغط عليها لإضافتها، واضغط الذرة المركّبة لإزالتها.</p>
  </div>;
