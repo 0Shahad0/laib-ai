@@ -28,11 +28,18 @@ Physical activities are predefined by the application.
 `,
 
   classroom: `
-Create an educational classroom experience.
-Generate 1 to 5 stages.
-For science, use molecule stages only.
-For history, use sequence stages.
-Use simple, age-appropriate educational explanations.
+Create an educational classroom experience using the user's selected subject and lesson.
+If Interest is "science":
+- Generate 1 to 5 stages.
+- Use molecule stages only.
+- Keep every activity focused on the requested science lesson.
+If Interest is "history":
+- Generate 2 to 5 stages.
+- Use sequence stages only.
+- Each stage must ask learners to order the provided historical events or steps.
+- Keep every activity focused on the requested history lesson.
+Use simple, age-appropriate educational explanations for the requested grade.
+Respect the requested lesson topic.
 Do not invent scientific facts or historical dates.
 `,
 
