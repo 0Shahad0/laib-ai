@@ -147,7 +147,7 @@ export function ExploreScreen() {
         body: JSON.stringify({
           category: 'explore',
           interest: 'Hail heritage and cultural discovery',
-          topic: `المكان: ${selectedPlace.name}؛ النوع: ${selectedPlace.kind}؛ الحقائق: ${selectedPlace.facts}؛ تحقق GPS: ${verified ? 'نعم' : 'لا'}؛ المطلوب: 3 تحديات متنوعة وقصة ختامية بالعربية، مستندة حصريًا إلى الحقائق، دون اختلاق معلومات.`,
+          topic: `المكان: ${selectedPlace.name}. نوعه: ${selectedPlace.kind}. معلومات موثوقة: ${selectedPlace.facts} أنشئ 3 ألغاز قصيرة متنوعة وقصة ختامية موجزة، دون إضافة حقائق غير مذكورة.`,
           difficulty: 'medium',
         }),
       });
