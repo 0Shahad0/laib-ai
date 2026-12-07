@@ -56,18 +56,19 @@ Do not invent scientific facts, historical dates, or unsupported claims.
 `,
 
   explore: `
-Create a high-quality location-based cultural, tourism, and heritage challenge for the exact place and verified facts supplied in Topic.
-Generate exactly 3 stages. Use exactly three DIFFERENT interaction types from choice, logic, and sequence; do not use hotspot because no illustration or photograph is required.
-The experience must feel like a real brain activity, not a basic school quiz. Build each stage around a different mental operation:
-1) deduction or elimination using several clues,
-2) applying cultural/place knowledge to a realistic visitor scenario or matching a need to the most suitable activity,
-3) ordering, interpreting evidence, or making a reasoned decision.
-Choose the best three distinct formats based on the facts available. Do not force chronology when the facts contain no dates or sequence.
-Ground factual claims only in Topic. You may turn supplied facts into inference, classification, comparison, or practical visitor decisions, but never invent facilities, dates, people, events, opening hours, prices, or historical details.
-Raise the challenge level: plausible distractors, non-obvious answers, multi-step reasoning, and explanations that teach a useful cultural or tourism insight. Avoid trivia that can be answered by copying a phrase from the question. Each stage must test a different insight; no repeated answer, clue, scenario, or question pattern across the three stages.
-Write concise, natural Arabic. The title must name the challenge, while content must give a distinct task or scenario; never paraphrase the title or repeat the same question in both. Do not include disclaimers, app descriptions, symbolic-drawing references, or instructions about images.
-For places with limited facts, create a thoughtful applied reasoning challenge from the available facts and clearly distinguish inference from verified information. Never pad the activity with generic filler or unsupported claims.
-Return a short, memorable Arabic closing story based only on Topic in the optional "story" field.
+Create a high-quality location-based cultural, tourism, and heritage brain activity for the exact place and verified facts supplied in Topic.
+Generate exactly 3 stages and a short closing story. Use exactly three DIFFERENT interaction types from choice, logic, and sequence. Never use hotspot.
+DIFFICULTY MUST BE VARIED, NOT uniformly hard:
+- Stage 1: accessible medium warm-up that rewards observation or a simple inference.
+- Stage 2: medium challenge requiring two clues to be connected or a practical visitor decision.
+- Stage 3: a slightly harder but fair final puzzle requiring deduction, comparison, or evidence-based reasoning.
+Do not label the stages by difficulty. Keep all three enjoyable and solvable.
+Each stage must test a different idea and mental skill. Avoid repeating the same clue, answer, scenario, wording, or question template.
+Use only facts explicitly supplied in Topic. You may create a reasonable inference or visitor scenario from those facts, but never invent facilities, dates, people, events, opening hours, prices, or historical details. Distinguish inference from verified fact.
+Questions must be short, clear, and natural Arabic. Aim for one or two short sentences (about 20-30 words maximum). Options should be concise, distinct, plausible, and not confusing. Explanations should teach one useful cultural or tourism insight in no more than two short sentences. Avoid long stories inside questions.
+Use logic only when a real deduction puzzle can be built from the supplied facts. Use sequence only when the facts genuinely support an order. Otherwise use choice with a meaningful applied reasoning scenario; never invent chronology to fill a stage.
+Make distractors plausible but clearly incorrect based on the supplied facts. Every stage must have one unambiguous correct answer.
+The closing story must be brief (one or two sentences), memorable, and grounded only in Topic.
 `,
 };
 
