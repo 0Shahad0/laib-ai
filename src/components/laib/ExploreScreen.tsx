@@ -14,7 +14,7 @@ type ExplorePlace = {
   longitude: number;
   radius: number;
   facts: string;
-  image: { src: string; alt: string; credit: string; sourceUrl: string; licenseLabel: string; licenseUrl: string };
+  image?: { src: string; alt: string; credit: string; sourceUrl: string; licenseLabel: string; licenseUrl: string };
 };
 
 const HAIL_PLACES: ExplorePlace[] = [
@@ -56,7 +56,6 @@ const HAIL_PLACES: ExplorePlace[] = [
     name: 'بيت الثقافة – مكتبة حائل العامة',
     kind: 'مركز ثقافي ومكتبة عامة',
     description: 'مساحة ثقافية في حائل تضم المكتبة وبرامج وفعاليات ثقافية وتعليمية.',
-    image: { src: 'https://pbs.twimg.com/media/HB2PT7rW0AA2l-B.jpg', alt: 'الواجهة الخارجية لبيت الثقافة ومكتبة حائل العامة', credit: 'ثقافي وفنون حائل', sourceUrl: 'https://x.com/SASCA_HIL', licenseLabel: 'مصدر الصورة', licenseUrl: 'https://x.com/SASCA_HIL' },
     latitude: 27.4823537,
     longitude: 41.7056153,
     radius: 250,
