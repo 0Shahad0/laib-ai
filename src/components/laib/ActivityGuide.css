@@ -1,0 +1,22 @@
+.exercise-guide{margin:24px auto 20px;max-width:540px;border:1px solid var(--border);border-radius:20px;overflow:hidden;background:#101722;text-align:right}
+.guide-heading{display:flex;align-items:center;gap:8px;padding:12px 16px;font-size:12px;color:var(--primary)}
+.guide-heading>span:last-child{margin-inline-start:auto;color:var(--muted-foreground)}
+.guide-live-dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.exercise-guide svg{display:block;width:100%;height:auto;max-height:310px}
+.guide-limb{fill:none;stroke:#dce5ed;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.guide-arrow{fill:none;stroke:#c4f82a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.exercise-guide figcaption{display:grid;gap:8px;padding:12px 16px;border-top:1px solid var(--border);color:#dce5ed;font-size:13px}
+.exercise-guide figcaption span{display:flex;align-items:center;gap:10px}
+.exercise-guide figcaption b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#c4f82a;color:#101722;flex-shrink:0}
+.guide-heel{transform-origin:238px 201px;animation:guide-heel 3s ease-in-out infinite}
+.guide-shrug{animation:guide-shrug 3s ease-in-out infinite}
+.guide-reach{transform-origin:172px 88px;animation:guide-reach 4s ease-in-out infinite}
+.guide-stand-upper{animation:guide-rise 5s ease-in-out infinite}
+.guide-stand-leg{animation:guide-leg 5s ease-in-out infinite}
+@keyframes guide-heel{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
+@keyframes guide-shrug{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes guide-reach{0%,100%{transform:rotate(0)}50%{transform:rotate(-32deg)}}
+@keyframes guide-rise{0%,100%{transform:translate(0,0)}50%{transform:translate(54px,-36px)}}
+@keyframes guide-leg{0%,100%{d:path("M149 133L202 145L209 199")}50%{d:path("M203 97L207 148L209 199")}}
+.guide-paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.exercise-guide *{animation:none!important}}
