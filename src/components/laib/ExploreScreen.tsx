@@ -59,7 +59,7 @@ const HAIL_PLACES: ExplorePlace[] = [
     latitude: 27.4823537,
     longitude: 41.7056153,
     radius: 250,
-    facts: 'الموقع المختار هو بيت الثقافة في مدينة حائل، وفق الإحداثيات المحددة في بيانات التطبيق. لا تفترض معلومات عن تاريخ المبنى أو مرافقه أو فعالياته أو مواعيد الزيارة ما لم تُضف لاحقًا من مصدر موثوق.',
+    facts: 'بيت الثقافة في مدينة حائل وجهة ثقافية ومجتمعية. تذكر تقارير منشورة عن الموقع وجود مساحة للطفل ومسرح ومكتبة، كما استضاف برامج تضمنت عروضًا مسرحية وأركانًا تفاعلية للأطفال وورش عمل ثقافية. استخدم هذه المعلومات لصناعة تحديات تطبيقية عن اختيار النشاط الأنسب، والتمييز بين أنواع التجارب الثقافية، وربط احتياج الزائر بالمساحة المناسبة. لا تفترض مواعيد أو فعاليات قائمة الآن أو تفاصيل غير مذكورة.',
   },
 ];
 
@@ -259,7 +259,7 @@ export function ExploreScreen() {
       ) : mode === 'error' ? (
         <Generation error={generationError} onRetry={startAdventure} />
       ) : blueprint ? (
-        <GameExperience key={blueprint.id} blueprint={blueprint} placeImage={selectedPlace?.image} onExit={() => setMode('discover')} />
+        <GameExperience key={blueprint.id} blueprint={blueprint} onExit={() => setMode('discover')} />
       ) : null}
     </main>
   );
