@@ -35,3 +35,18 @@
 .laib-feedback-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#c4f82a;font-size:13px;text-decoration:none;border:1px solid #46572b;padding:9px 13px;border-radius:12px;transition:background .2s}.laib-feedback-link:hover,.laib-feedback-link:focus-visible{background:#c4f82a18;outline:1px solid #c4f82a}.laib-feedback-invite{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px auto;padding:12px;font-size:14px;color:inherit}.laib-guide-feedback{align-self:flex-start}.laib-guide-feedback .laib-feedback-link{font-size:11px;padding:6px 9px}
 
 .laib-feedback-dialog{margin:auto;width:min(440px,calc(100vw - 28px));max-height:90dvh;overflow:auto;background:#101722;color:#f3f4f6;border:1px solid #384353;border-radius:22px;padding:22px}.laib-feedback-dialog::backdrop{background:#000b}.laib-feedback-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.laib-feedback-form{display:grid;gap:16px}.laib-feedback-form h2{font-size:24px;font-weight:800;text-align:center}.laib-feedback-form label,.laib-feedback-form fieldset{display:grid;gap:8px;font-size:14px}.laib-feedback-form legend{margin-bottom:8px}.laib-feedback-form select,.laib-feedback-form textarea{background:#202838;border:1px solid #384353;border-radius:10px;padding:10px;color:white;width:100%}.laib-feedback-options,.laib-feedback-stars{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.laib-feedback-options button{padding:8px 12px;border:1px solid #384353;border-radius:10px}.laib-feedback-options button[aria-pressed=true]{border-color:#c4f82a;color:#c4f82a;background:#c4f82a18}.laib-feedback-form small{text-align:center;color:#a5b2c4}.laib-feedback-success{display:grid;gap:16px;justify-items:center;color:#c4f82a}.laib-feedback-form button:disabled{opacity:.5}
+
+/* Explore camera puzzle layout refinement */
+.tone-explore.game-shell{max-width:1440px;padding:30px clamp(22px,4vw,64px) 48px}
+.tone-explore .chest-stage{padding:24px 0 12px}
+.tone-explore .laib-chest-scene{max-width:1120px;width:100%;margin:24px auto}
+.tone-explore .laib-chest-viewport{min-height:720px;height:min(78vh,820px);border:1px solid color-mix(in oklch,var(--gold) 32%,var(--border));background:#080d18}
+.tone-explore .laib-camera-feed{z-index:0}
+.tone-explore .laib-chest-model{z-index:1;min-height:100%;height:100%;display:flex;align-items:flex-start;justify-content:center;padding-top:34px;pointer-events:none}
+.tone-explore .laib-chest-model canvas{max-height:390px!important;max-width:90%!important}
+.tone-explore .laib-chest-viewport>div[style*="z-index: 3"]{width:auto}
+.tone-explore .laib-chest-viewport .answer-grid{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.tone-explore .laib-chest-viewport .answer-option{min-height:66px;justify-content:flex-start;padding:16px 18px}
+.tone-explore .laib-chest-viewport .feedback{margin-top:16px}
+.tone-explore .laib-chest-scene>.game-actions{min-height:44px}
+@media(max-width:760px){.tone-explore.game-shell{padding:18px 12px 28px}.tone-explore .laib-chest-viewport{height: min(82vh,760px);min-height:650px}.tone-explore .laib-chest-model{padding-top:24px}.tone-explore .laib-chest-model canvas{max-height:270px!important}.tone-explore .laib-chest-viewport .answer-grid{grid-template-columns:1fr;gap:9px}.tone-explore .laib-chest-viewport .answer-option{min-height:52px;padding:12px 14px}.tone-explore .laib-chest-viewport>div[style*="z-index: 3"]{inset:auto 10px 10px!important;padding:16px!important;max-height:58%!important}}
