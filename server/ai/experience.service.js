@@ -41,15 +41,21 @@ export async function handleExperienceGeneration(req, res, env) {
       model: result.model,
     }));
   } catch (error) {
-    const isUnavailable = error.message === "AI_SERVICE_UNAVAILABLE";
-    const isInvalid = error.message === "AI_INVALID_JSON" || error.message === "AI_INVALID_BLUEPRINT";
+    const unavailable = [
+      "AI_SERVICE_UNAVAILABLE",
+      "AI_RATE_LIMITED",
+      "AI_CONFIGURATION_ERROR",
+      "OPENAI_API_KEY_MISSING",
+    ].includes(error.message);
+    const invalid = error.message === "AI_INVALID_JSON" || error.message === "AI_INVALID_BLUEPRINT";
+
     console.error("[laib-experiences] generation failed:", error.message);
-    res.statusCode = isUnavailable ? 503 : isInvalid ? 502 : 500;
+    res.statusCode = unavailable ? 503 : invalid ? 502 : 500;
     res.end(JSON.stringify({
       success: false,
-      message: isUnavailable
+      message: unavailable
         ? "AI service is temporarily unavailable"
-        : isInvalid
+        : invalid
           ? "AI returned an invalid experience. Please try again."
           : "Failed to generate experience",
     }));
