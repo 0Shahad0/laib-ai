@@ -34,8 +34,9 @@ export async function generateBlueprint(preferences, env = process.env) {
   for (let attempt = 1; attempt <= MAX_GENERATION_ATTEMPTS; attempt += 1) {
     let result;
     try {
+      const exploreTokens = attempt === 1 ? 2600 : 3200;
       result = await generateAIResponse(prompt, env, {
-        maxOutputTokens: preferences.category === "explore" ? 2200 : 4000,
+        maxOutputTokens: preferences.category === "explore" ? exploreTokens : 4000,
       });
       lastModel = result.model;
     } catch (error) {
@@ -46,10 +47,15 @@ export async function generateBlueprint(preferences, env = process.env) {
       );
 
       if (retryable && attempt < MAX_GENERATION_ATTEMPTS) {
-        prompt = buildRepairPrompt(
-          originalPrompt,
-          "- The previous generation returned no complete JSON content. Generate the full blueprint and ensure the response is complete."
-        );
+        prompt = preferences.category === "explore"
+          ? `${originalPrompt}
+
+COMPACT RETRY:
+Return exactly 3 concise stages. Keep each question and explanation to one short sentence, options to 2-5 words, and the closing story to one sentence. Return complete valid JSON only. Do not add details or repeat ideas.`
+          : buildRepairPrompt(
+              originalPrompt,
+              "- The previous generation returned no complete JSON content. Generate the full blueprint and ensure the response is complete."
+            );
         continue;
       }
 
