@@ -2,30 +2,71 @@ import { generateAIResponse } from "./openai.js";
 import { BlueprintSchema } from "./schemas/blueprint.schema.js";
 import { buildBlueprintPrompt } from "./prompts/blueprint.prompt.js";
 
+const MAX_GENERATION_ATTEMPTS = 2;
+
+function formatValidationIssues(issues) {
+  return issues.map((issue) => {
+    const location = issue.path.length ? issue.path.join(".") : "blueprint";
+    return `- ${location}: ${issue.message}`;
+  }).join("\n");
+}
+
+function buildRepairPrompt(originalPrompt, feedback) {
+  return `${originalPrompt}
+
+REPAIR REQUIRED:
+Your previous JSON response did not satisfy the blueprint validation rules.
+Regenerate the COMPLETE blueprint from scratch and fix every issue below:
+${feedback}
+
+Do not merely explain the corrections. Return a complete valid JSON object only.
+Preserve all category-specific requirements, stage counts, distinct challenge formats,
+Arabic language, and factual grounding. Do not weaken the challenge quality to pass validation.
+`;
+}
+
 export async function generateBlueprint(preferences, env = process.env) {
-  const prompt = buildBlueprintPrompt(preferences);
-  const result = await generateAIResponse(prompt, env);
+  const originalPrompt = buildBlueprintPrompt(preferences);
+  let prompt = originalPrompt;
+  let lastFailure = null;
+  let lastModel = null;
 
-  let parsedResponse;
+  for (let attempt = 1; attempt <= MAX_GENERATION_ATTEMPTS; attempt += 1) {
+    const result = await generateAIResponse(prompt, env);
+    lastModel = result.model;
 
-  try {
-    parsedResponse = JSON.parse(result.text);
-  } catch {
-    throw new Error("AI_INVALID_JSON");
-  }
+    let parsedResponse;
+    try {
+      parsedResponse = JSON.parse(result.text);
+    } catch {
+      lastFailure = "AI_INVALID_JSON";
+      console.warn(`[laib-experiences] invalid JSON on attempt ${attempt}/${MAX_GENERATION_ATTEMPTS}`);
+      if (attempt < MAX_GENERATION_ATTEMPTS) {
+        prompt = buildRepairPrompt(originalPrompt, "- The response was not valid JSON. Return a syntactically valid JSON object.");
+        continue;
+      }
+      break;
+    }
 
-  const validation = BlueprintSchema.safeParse(parsedResponse);
+    const validation = BlueprintSchema.safeParse(parsedResponse);
+    if (validation.success) {
+      return {
+        blueprint: validation.data,
+        model: lastModel,
+      };
+    }
 
-  if (!validation.success) {
-    console.error(
-      "Blueprint validation failed:",
-      validation.error.issues
+    lastFailure = "AI_INVALID_BLUEPRINT";
+    const feedback = formatValidationIssues(validation.error.issues);
+    console.warn(
+      `[laib-experiences] blueprint validation failed on attempt ${attempt}/${MAX_GENERATION_ATTEMPTS}:`,
+      feedback
     );
-    throw new Error("AI_INVALID_BLUEPRINT");
+
+    if (attempt < MAX_GENERATION_ATTEMPTS) {
+      prompt = buildRepairPrompt(originalPrompt, feedback);
+    }
   }
 
-  return {
-    blueprint: validation.data,
-    model: result.model,
-  };
+  throw new Error(lastFailure || "AI_INVALID_BLUEPRINT");
 }
