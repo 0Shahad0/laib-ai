@@ -1,5 +1,9 @@
 import {
   BarChart3,
+  Gamepad2,
+  Zap,
+  Crown,
+  Check,
   Building2,
   Compass,
   GraduationCap,
@@ -20,6 +24,12 @@ const SUBSCRIPTION_SEGMENTS = [
   { label: "الشركات", icon: Building2 },
   { label: "المؤسسات الثقافية", icon: Landmark },
   { label: "الوجهات السياحية", icon: MapPinned },
+];
+
+const PLANS = [
+  { name: "لَعِب المجاني", tag: "LA’IB FREE", price: 0, count: "3 تجارب مجانية", duration: "مرة واحدة", icon: Gamepad2, accent: "text-muted-foreground", border: "border-border", features: ["الوصول لجميع المسارات", "التخصيص بالذكاء الاصطناعي", "جمع النقاط والمكافآت"] },
+  { name: "لَعِب العادي", tag: "LA’IB STANDARD", price: 19, count: "30 تجربة", duration: "صلاحية 30 يومًا", icon: Zap, accent: "text-move", border: "border-move/60", features: ["الوصول لجميع المسارات", "التخصيص بالذكاء الاصطناعي", "جمع النقاط والمكافآت"] },
+  { name: "لَعِب بلس", tag: "LA’IB PLUS", price: 39, count: "100 تجربة", duration: "صلاحية 30 يومًا", icon: Crown, accent: "text-classroom", border: "border-classroom/60", features: ["الوصول لجميع المسارات", "التخصيص بالذكاء الاصطناعي", "جمع النقاط والمكافآت"] },
 ];
 
 const IMPACT_INSIGHTS = [
@@ -84,7 +94,7 @@ export function FutureVisionView() {
             </div>
 
             <p className="mt-3 text-xs text-muted-foreground">
-              باقات اشتراك مقترحة مصمّمة حسب احتياج كل فئة دون تعقيد
+              نموذج اشتراك مقترح يتيح جميع المسارات للجميع، ويختلف فقط في عدد التجارب ومدة الصلاحية.
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2">
@@ -213,6 +223,44 @@ export function FutureVisionView() {
               </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Proposed subscription plans */}
+      <div className="laib-panel p-5 sm:p-7">
+        <div className="text-center">
+          <span className="text-xs font-semibold tracking-wide text-move">LA’IB PLANS</span>
+          <h2 className="mt-2 text-2xl font-bold text-foreground">باقات لَعِب</h2>
+          <p className="mt-2 text-sm text-muted-foreground">نفس المميزات في جميع الباقات، والاختلاف في عدد التجارب والمدة فقط</p>
+        </div>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {PLANS.map(plan => {
+            const Icon = plan.icon;
+            return (
+              <article key={plan.tag} className={`flex flex-col rounded-2xl border bg-background/70 p-5 ${plan.border}`}>
+                <Icon className={`h-8 w-8 ${plan.accent}`} aria-hidden="true" />
+                <span className="mt-4 text-xs font-semibold tracking-wide text-muted-foreground">{plan.tag}</span>
+                <h3 className={`mt-1 text-xl font-bold ${plan.accent}`}>{plan.name}</h3>
+                <div className="mt-4 flex flex-wrap items-baseline gap-1.5">
+                  <span className="font-display text-4xl font-bold text-foreground">{plan.price}</span>
+                  <span className="text-sm text-foreground">ريال</span>
+                  {plan.price > 0 && <span className="text-xs text-muted-foreground">/ 30 يومًا</span>}
+                </div>
+                <div className="mt-4 space-y-2 border-t border-border pt-4">
+                  {[plan.count, plan.duration, ...plan.features].map(feature => (
+                    <div key={feature} className="flex items-start gap-2 text-sm leading-relaxed text-foreground">
+                      <Check className={`mt-0.5 h-4 w-4 shrink-0 ${plan.accent}`} aria-hidden="true" />
+                      <span>{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <div className="mt-5 rounded-xl border border-border bg-background/60 p-4 text-center text-xs leading-relaxed text-muted-foreground">
+          يبدأ المستخدم بثلاث تجارب مجانية عبر أي من المسارات الأربعة (Move وClassroom وExplore وTogether)، ثم يختار الباقة المناسبة عند انتهاء الرصيد. كل تجربة جديدة تُحسب مرة واحدة، ولا يُخصم الرصيد عند فشل التوليد.
+          <p className="mt-2">باقات وأسعار مقترحة للإطلاق التجاري المستقبلي. يتطلب تفعيلها حسابات مستخدمين وقاعدة بيانات وربط الدفع. لا توجد قيود على التجارب أو مدفوعات في النسخة الحالية.</p>
         </div>
       </div>
     </section>
