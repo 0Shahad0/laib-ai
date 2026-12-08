@@ -9,7 +9,6 @@ const togetherPalette=[{color:'#38BDF8',name:'الصقور'},{color:'#C4F82A',na
 const teamIcons = [Sparkles, Zap, Star, Sun, Heart, Gem];
 const interests = ['الثقافة العامة', 'الألغاز والذكاء', 'الرياضة', 'الثقافة السعودية', 'الترفيه والتخمين', 'تحديات متنوعة'];
 type Mode = 'setup' | 'preferences' | 'loading' | 'arena' | 'results';
-type AnswerState = 'idle' | 'correct' | 'incorrect' | 'timeout' | 'creative';
 interface Team { name: string; members: number; color: string; }
 
 function makeTeams(count: number, previous: Team[] = []): Team[] {
@@ -56,7 +55,7 @@ function GroupIllustration({ teams }: { teams: Team[] }) {
 function Arena({groupName,session,setSession,time,onFinish,onExit}:{groupName:string;session:CompetitionSession;setSession:Dispatch<SetStateAction<CompetitionSession|null>>;time:number;onFinish:()=>void;onExit:()=>void}){
  const q=session.challenges[session.currentIndex],progress=session.progress[session.currentIndex],closed=isCurrentClosed(session);
  const [seconds,setSeconds]=useState(time),[paused,setPaused]=useState(false),[team,setTeam]=useState<string|null>(null),[message,setMessage]=useState(''),[fullscreen,setFullscreen]=useState(false);const arenaRef=useRef<HTMLDivElement>(null);
- const deadline=useRef(Date.now()+time*1000),remaining=useRef(time*1000),gate=useRef(false);
+ const [initialDeadline]=useState(()=>Date.now()+time*1000);const deadline=useRef(initialDeadline),remaining=useRef(time*1000),gate=useRef(false);
  useEffect(()=>{if(paused||closed)return;const tick=()=>{const left=Math.max(0,deadline.current-Date.now());remaining.current=left;setSeconds(Math.ceil(left/1000));if(left===0){gate.current=true;setSession(s=>s?expireCurrent(s):s)}};tick();const timer=setInterval(tick,200);return()=>clearInterval(timer)},[paused,closed,session.currentIndex,setSession]);
  useEffect(()=>{const update=()=>setFullscreen(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',update);return()=>document.removeEventListener('fullscreenchange',update)},[]);
  function pause(){if(closed)return;if(paused){deadline.current=Date.now()+remaining.current;setPaused(false)}else{remaining.current=Math.max(0,deadline.current-Date.now());setPaused(true)}}

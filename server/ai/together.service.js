@@ -1,3 +1,4 @@
+import {reserveGeneration} from './request-limit.js';
 import {z} from 'zod';
 import {generateAIResponse} from './openai.js';
 import {readBody} from '../assistant/service.js';
@@ -11,7 +12,6 @@ const str=z.string().trim().min(1).max(250);
 const options=z.array(str).min(2).max(5);
 const base=z.object({prompt:str,explanation:str});
 const schema=z.discriminatedUnion('kind',[base.extend({kind:z.literal('multiple-choice'),options,correctIndex:z.number().int().min(0)}),base.extend({kind:z.literal('pattern'),sequence:z.array(str).min(2).max(8),options,correctIndex:z.number().int().min(0)}),base.extend({kind:z.literal('riddle'),acceptedAnswers:z.array(str).min(1).max(6),hint:str.optional()}),base.extend({kind:z.literal('ordering'),correctOrder:z.array(str).min(3).max(5)}),base.extend({kind:z.literal('true-false'),statement:str,answer:z.boolean()}),base.extend({kind:z.literal('host-judged'),instructions:str})]);
-const limits=new Map();
 const failureText={OPENAI_API_KEY_MISSING:'مفتاح OpenAI غير مضاف إلى الخادم.',AI_CONFIGURATION_ERROR:'تحقق من إعدادات OpenAI في الخادم.',AI_RATE_LIMITED:'وصلنا إلى حد طلبات الذكاء الاصطناعي. حاول بعد قليل.',AI_SERVICE_UNAVAILABLE:'تعذّر الاتصال بمحرك OpenAI. حاول مرة أخرى.',AI_INCOMPLETE_RESPONSE:'لم يكتمل توليد التحديات. حاول مرة أخرى.',AI_EMPTY_RESPONSE:'لم يرجع المحرك تحديات. حاول مرة أخرى.'};
 async function generateBatch(p,count,batch){
  const chosen=p.interests.map(i=>interestMap[i]);const tag=chosen[batch%chosen.length];const allowed=chosen.includes('mixed')?Object.values(interestMap):chosen;
@@ -30,7 +30,7 @@ export async function handleTogether(req,res,env){
  res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','no-store');const reply=(status,b)=>{res.statusCode=status;res.end(JSON.stringify(b))};
  if(req.method!=='POST')return reply(405,{error:'طلب غير مدعوم'});let v;try{v=prefs.safeParse(await readBody(req))}catch{return reply(400,{error:'إعدادات غير صالحة'})}if(!v.success){console.warn('[laib-together] invalid preferences',v.error.issues.map(x=>x.path.join('.')));return reply(400,{error:'تحقق من إعدادات المنافسة'})}
  if(!env.OPENAI_API_KEY)return reply(503,{error:failureText.OPENAI_API_KEY_MISSING});
- const now=Date.now(),ip=req.socket?.remoteAddress||'unknown';for(const [k,x] of limits)if(x.until<now)limits.delete(k);const rate=limits.get(ip)||{n:0,until:now+60000};if(rate.n>=4||limits.size>5000)return reply(429,{error:'حاول بعد دقيقة'});rate.n++;limits.set(ip,rate);
+ const release=reserveGeneration(req,env);if(!release){res.setHeader('Retry-After','60');return reply(429,{error:'طلبات كثيرة مؤقتًا، حاول بعد دقيقة.'})}
  const count=({5:5,10:6,15:8,20:10})[v.data.duration];
- try{const challenges=await generateBatch({...v.data,env},count,0);return reply(200,{challenges,secondsPerChallenge:Math.floor(v.data.duration*60/challenges.length)})}catch(e){return reply(e.message==='AI_RATE_LIMITED'?429:502,{error:failureText[e.message]||'لم يرجع المحرك تحديات بالشكل المطلوب. حاول مرة أخرى.'})}
+ try{const challenges=await generateBatch({...v.data,env},count,0);return reply(200,{challenges,secondsPerChallenge:Math.floor(v.data.duration*60/challenges.length)})}catch(e){return reply(e.message==='AI_RATE_LIMITED'?429:502,{error:failureText[e.message]||'لم يرجع المحرك تحديات بالشكل المطلوب. حاول مرة أخرى.'})}finally{release()}
 }

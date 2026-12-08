@@ -1,1 +1,22 @@
-{"rewrites":[{"source":"/((?!api/).*)","destination":"/index.html"}]}
+{
+  "functions": {
+    "api/experiences/generate.js": {
+      "maxDuration": 120
+    },
+    "api/together/generate.js": {
+      "maxDuration": 120
+    },
+    "api/laib-assistant.js": {
+      "maxDuration": 60
+    },
+    "api/laib-feedback.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

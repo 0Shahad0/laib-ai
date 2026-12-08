@@ -1,3 +1,4 @@
+import { reserveGeneration } from "./request-limit.js";
 import { z } from "zod";
 import { generateBlueprint } from "./blueprint-generator.js";
 import { readBody } from "../assistant/service.js";
@@ -19,6 +20,7 @@ export async function handleExperienceGeneration(req, res, env) {
     return;
   }
 
+  let release;
   try {
     const body = await readBody(req);
     const validation = GenerateRequestSchema.safeParse(body);
@@ -33,6 +35,12 @@ export async function handleExperienceGeneration(req, res, env) {
       return;
     }
 
+    release = reserveGeneration(req, env);
+    if (!release) {
+      res.statusCode = 429;
+      res.setHeader("Retry-After", "60");
+      return res.end(JSON.stringify({ success: false, message: "طلبات كثيرة مؤقتًا، حاول بعد دقيقة." }));
+    }
     const result = await generateBlueprint(validation.data, env);
     res.statusCode = 200;
     res.end(JSON.stringify({
@@ -54,10 +62,12 @@ export async function handleExperienceGeneration(req, res, env) {
     res.end(JSON.stringify({
       success: false,
       message: unavailable
-        ? "AI service is temporarily unavailable"
+        ? "خدمة الذكاء الاصطناعي غير متاحة مؤقتًا. حاول مرة أخرى."
         : invalid
-          ? "AI returned an invalid experience. Please try again."
-          : "Failed to generate experience",
+          ? "لم يكتمل توليد التجربة بالشكل المطلوب. حاول مرة أخرى."
+          : "تعذّر إنشاء التجربة. حاول مرة أخرى.",
     }));
+  } finally {
+    release?.();
   }
 }

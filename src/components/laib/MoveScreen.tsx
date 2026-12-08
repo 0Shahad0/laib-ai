@@ -8,8 +8,6 @@ import type { Blueprint } from '../../mocks/blueprints';
 import { activities } from '../../mocks/blueprints';
 import { activitySeconds } from '../../mocks/session';
 import { useRewards,newSession } from './Rewards';
-import { FootballStrategyPitch } from './football/FootballStrategyPitch';
-import { Link } from 'react-router-dom';
 import { ActivityMotionStage } from './move/ActivityMotionStage';
 
 export function MoveScreen(){
@@ -19,7 +17,6 @@ export function MoveScreen(){
  const [difficulty,setDifficulty]=useState('متوسط');
  const [blueprint,setBlueprint]=useState<Blueprint|null>(null);
  const [generationError,setGenerationError]=useState('');
- const ready=useCallback(()=>setMode('game'),[]);
  useAssistantContext('move',{mode,interest,duration,difficulty});
 
  async function generateExperience(){
@@ -62,4 +59,3 @@ function ActivityFlow({duration,setDuration,onExit}:{duration:number;setDuration
  return <div className="activity-shell"><button className="text-button" onClick={onExit}><ArrowRight size={17}/> جميع الاستراحات</button>{!started?<><h2>امنح جسمك لحظة من الراحة</h2><p>أربع حركات خفيفة، يمكنك تنفيذها في مساحة مكتبك</p><DurationPicker value={duration} onChange={n=>{setDuration(n);setRemaining(activitySeconds(n,activities.length))}}/><div className="activity-list">{activities.map((a,i)=><div key={a.title}><Accessibility/><span>{i+1}</span><strong>{a.title}</strong></div>)}</div><div className="safety-note"><ShieldCheck/><p>استخدم كرسياً ثابتاً ودعماً عند الحاجة، تحرّك ضمن راحتك، وتوقف عند الألم أو الدوار، يمكنك تخطي أي حركة لا تناسبك</p></div><button className="button button-primary" onClick={()=>{setStarted(true);setPaused(false)}}>ابدأ الاستراحة <Play size={17}/></button></>:<><div className="game-meta"><span>حركة {index+1} من 4</span><span>{duration} دقائق</span></div><div className="progress-track"><i style={{width:`${index/4*100}%`}}/></div><div className="laib-motion-frame"><ActivityMotionStage key={activity.icon} activity={({feet:"heel-raises",shoulders:"shoulder-relax",stand:"sit-to-stand",stretch:"arm-stretch"} as const)[activity.icon as "feet"|"shoulders"|"stand"|"stretch"]} paused={paused}/></div><h2>{activity.title}</h2><p>{activity.instruction}</p><div className="countdown" dir="ltr" role="timer">{String(Math.floor(remaining/60)).padStart(2,'0')}:{String(remaining%60).padStart(2,'0')}</div><span className="small-note">{paused?'متوقف مؤقتاً':'تنفّس بهدوء، تحرّك على مهل'}</span><div className="game-actions"><button className="button button-primary" onClick={()=>setPaused(!paused)}>{paused?<Play size={17}/>:<Pause size={17}/>} {paused?'متابعة':'إيقاف مؤقت'}</button><button className="button button-secondary" onClick={()=>advance(false)}>تخطي الحركة <SkipForward size={17}/></button></div><p className="small-note">توقف فوراً إذا شعرت بألم أو دوار</p></>}</div>;
 }
 
-function FootballFlow({onExit}:{onExit:()=>void}){const {earn}=useRewards();const [run,setRun]=useState(newSession);return <section><div className="game-toolbar"><button className="text-button" onClick={onExit}><ArrowRight size={17}/> العودة للتحديات</button><DemoLabel/><Link className="text-button" to="/rewards">المكافآت</Link></div><FootballStrategyPitch onComplete={(score)=>earn(run,score*10)} onRestart={()=>setRun(newSession())}/></section>}

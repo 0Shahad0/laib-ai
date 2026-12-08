@@ -4,7 +4,6 @@ import {
   Compass,
   Cpu,
   FileCode2,
-  Flame,
   Gamepad2,
   MapPin,
   Sparkles,

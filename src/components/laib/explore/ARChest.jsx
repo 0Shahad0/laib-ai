@@ -30,7 +30,7 @@ export function ARChest({onReveal,disabled=false}){
  let placed=false,opened=false,openTime=0
  session.addEventListener('select',()=>{if(!placed&&reticle.visible){chest.position.setFromMatrixPosition(reticle.matrix);chest.visible=true;placed=true;reticle.visible=false;hint.textContent='اقترب من الصندوق واضغط مرة أخرى لفتحه.'}else if(placed&&!opened){opened=true;openTime=performance.now();jewels.visible=true;hint.textContent='اكتشفت الكنز!'}})
  renderer.setAnimationLoop((time,frame)=>{if(cleanupDone)return;if(!placed&&frame){const ref=renderer.xr.getReferenceSpace();const hit=frame.getHitTestResults(source)[0];const pose=hit&&ref?hit.getPose(ref):null;reticle.visible=Boolean(pose);if(pose)reticle.matrix.fromArray(pose.transform.matrix)}if(opened){const t=Math.min(1,(performance.now()-openTime)/750);lid.rotation.x=-1.65*(1-Math.pow(1-t,3));if(performance.now()-openTime>1300&&!finished){finished=true;session.end().catch(()=>{finished=false;setMessage('تعذّر إنهاء جلسة الواقع المعزز.')})}}renderer.render(scene,camera)})
- }catch(e){if(session){try{await session.end()}catch{}}cleanup();if(alive.current)setMessage('تعذّر تشغيل الواقع المعزز. تابعي بالصندوق ثلاثي الأبعاد.')}
+ }catch{if(session){try{await session.end()}catch{}}cleanup();if(alive.current)setMessage('تعذّر تشغيل الواقع المعزز. تابعي بالصندوق ثلاثي الأبعاد.')}
  }
  return <div className="text-center">{supported?<button className="button button-secondary" disabled={disabled||active} onClick={start}>{active?'الواقع المعزز يعمل':'ضع الصندوق في المكان · AR'}</button>:<p className="small-note">الواقع المعزز يتطلب جهازًا ومتصفحًا يدعمان WebXR. العرض ثلاثي الأبعاد متاح دائمًا.</p>}{message&&<p role="status" className="small-note">{message}</p>}</div>
 }

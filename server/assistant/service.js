@@ -1,3 +1,4 @@
+import { clientKey } from "../ai/request-limit.js";
 import { SYSTEM_PROMPT } from "./knowledge.js";
 import { generateOpenAIChatResponse } from "../ai/openai.js";
 
@@ -115,8 +116,14 @@ export async function assistantReply(body, env, client = "unknown") {
 }
 
 export async function readBody(req) {
-  if (req.body && typeof req.body === "object") return req.body;
-  if (typeof req.body === "string") return JSON.parse(req.body);
+  if (req.body && typeof req.body === "object") {
+    if (JSON.stringify(req.body).length > 40000) throw new Error("too large");
+    return req.body;
+  }
+  if (typeof req.body === "string") {
+    if (req.body.length > 40000) throw new Error("too large");
+    return JSON.parse(req.body);
+  }
 
   let raw = "";
   for await (const chunk of req) {
@@ -138,7 +145,7 @@ export async function handleAssistant(req, res, env) {
 
   try {
     const body = await readBody(req);
-    const result = await assistantReply(body, env, req.socket?.remoteAddress || "unknown");
+    const result = await assistantReply(body, env, clientKey(req, env));
     res.statusCode = result.status;
     res.end(JSON.stringify(result.body));
   } catch {
