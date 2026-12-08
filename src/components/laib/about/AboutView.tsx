@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 
 const PROBLEM_CARDS = [
- {icon:UsersRound,accent:'text-sky-400 bg-sky-400/10 border-sky-400/30',title:'صعوبة إيجاد منافسات تناسب مختلف الأعمار والاهتمامات',tag:'التواصل الاجتماعي'},
   {
     icon: Activity,
     accent: "text-move bg-move/15 border-move/30",
@@ -32,6 +31,7 @@ const PROBLEM_CARDS = [
     title: "زيارات ثقافية تفتقر للتفاعل",
     tag: "الاستكشاف",
   },
+  {icon:UsersRound,accent:"text-sky-400 bg-sky-400/10 border-sky-400/30",title:"منافسات لا تناسب جميع الأعمار والاهتمامات",tag:"التواصل الاجتماعي"},
 ];
 
 const ARCHITECTURE_STEPS = [
@@ -46,14 +46,14 @@ const EXPECTED_IMPACT = [
   { icon: Activity, label: "حركة أكثر", accent: "text-move bg-move/15" },
   { icon: BookOpen, label: "تعلّم تفاعلي", accent: "text-classroom bg-classroom/15" },
   { icon: Compass, label: "اكتشاف ثقافي", accent: "text-explore bg-explore/15" },
-  { icon: UsersRound, label: "تفاعل اجتماعي", accent: "text-move bg-move/15" },
+  { icon: UsersRound, label: "تفاعل اجتماعي", accent: "text-sky-400 bg-sky-400/10" },
 ];
 
 export function AboutView() {
   return (
-    <section className="mx-auto w-full max-w-5xl space-y-10">
+    <section className="laib-about mx-auto w-full max-w-5xl space-y-10">
       {/* Problem Statement */}
-      <div className="space-y-6 text-center">
+      <div className="about-intro space-y-6 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-semibold text-muted-foreground">
           عن لَعِب · LA’IB AI
         </span>
@@ -61,19 +61,19 @@ export function AboutView() {
           ألعاب مخصصة <span className="text-move">بالذكاء الاصطناعي</span>
         </h1>
 
-        <p className="mx-auto max-w-3xl text-base leading-loose text-muted-foreground">لَعِب منصة سعودية تحوّل الروتين اليومي والدروس والمواقع الثقافية والجمعات الاجتماعية إلى تجارب لعب تفاعلية، عبر محرك ذكاء اصطناعي يولّد تحديات تناسب اهتمام المستخدم وعمره وسياق تجربته</p><h2 className="text-2xl font-bold">ما التحديات التي نعالجها؟</h2><div className="grid gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="about-description">لَعِب منصة سعودية تحوّل الروتين اليومي والدروس والزيارات الثقافية والجمعات إلى ألعاب تفاعلية مخصصة، باستخدام الذكاء الاصطناعي لتوليد تحديات تناسب المستخدم واهتماماته</p><h2 className="about-problem-heading text-xl font-bold">ما التحديات التي نعالجها؟</h2><div className="about-problem-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PROBLEM_CARDS.map((card) => {
             const Icon = card.icon;
             return (
               <div
                 key={card.title}
-                className="laib-panel flex flex-col items-center p-6 text-center transition-transform hover:-translate-y-0.5"
+                className="about-problem-card laib-panel flex flex-col items-center text-center transition-transform hover:-translate-y-0.5"
               >
                 <div className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${card.accent}`}>
                   <Icon className="h-6 w-6" />
                 </div>
                 <span className="mt-4 text-xs font-semibold text-muted-foreground">{card.tag}</span>
-                <h2 className="mt-1.5 text-lg font-bold text-foreground">{card.title}</h2>
+                <h2 className="about-problem-copy text-foreground">{card.title}</h2>
               </div>
             );
           })}
@@ -81,15 +81,15 @@ export function AboutView() {
       </div>
 
       {/* Solution Reveal + Architecture Flow */}
-      <div className="laib-panel space-y-6 p-6 sm:p-8">
+      <div className="about-solution laib-panel space-y-6 p-6 sm:p-8">
         <div className="text-center">
           <span className="text-xs font-semibold text-move">الحل · LA&apos;IB ENGINE</span>
-          <h2 className="mt-1.5 text-2xl font-bold text-foreground sm:text-4xl">
+          <h2 className="about-solution-title font-bold text-foreground">
             محرك ذكي واحد <span className="text-move">لأربعة مسارات</span>
           </h2>
         </div>
 
-        <p className="text-center text-sm text-muted-foreground">يحدد المستخدم نوع التجربة وتفضيلاته، ثم يولّد OpenAI محتوى التحديات ويحوّله محرك لَعِب إلى أنشطة قابلة للعب مع نتائج ونقاط حسب الأداء</p>
+        <p className="about-description about-solution-description">يحدد المستخدم نوع التجربة وتفضيلاته، ثم يولّد OpenAI محتوى التحديات ويحوّله محرك لَعِب إلى أنشطة قابلة للعب مع نتائج ونقاط حسب الأداء</p>
         {/* Visual Architecture Diagram */}
         <div className="flex flex-col items-stretch justify-between gap-2.5 lg:flex-row lg:items-center">
           {ARCHITECTURE_STEPS.map((step, index) => {
