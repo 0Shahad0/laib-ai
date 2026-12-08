@@ -58,7 +58,7 @@ export function AboutView() {
           عن لَعِب · LA’IB AI
         </span>
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          ألعاب مخصصة <span className="text-move">بالذكاء الاصطناعي</span>
+          نحوّل يومك <span className="text-move">لأنشطة ذكية</span>
         </h1>
 
         <p className="about-description">لَعِب منصة سعودية تحوّل الروتين اليومي والدروس والزيارات الثقافية والجمعات إلى ألعاب تفاعلية مخصصة، باستخدام الذكاء الاصطناعي لتوليد تحديات تناسب المستخدم واهتماماته</p><h2 className="about-problem-heading text-xl font-bold">ما التحديات التي نعالجها؟</h2><div className="about-problem-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
