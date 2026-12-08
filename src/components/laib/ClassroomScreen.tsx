@@ -36,20 +36,20 @@ export function ClassroomScreen() {
 
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.success || !data.blueprint) {
-        throw new Error(data.message || 'تعذّر إنشاء التجربة التعليمية. حاول مرة أخرى.');
+        throw new Error(data.message || 'تعذّر إنشاء التجربة التعليمية، حاول مرة أخرى');
       }
 
       setBlueprint(data.blueprint as Blueprint);
       setMode('game');
     } catch (error) {
-      setGenerationError(error instanceof Error ? error.message : 'حدث خطأ غير متوقع أثناء إنشاء التجربة.');
+      setGenerationError(error instanceof Error ? error.message : 'حدث خطأ غير متوقع أثناء إنشاء التجربة');
       setMode('error');
     }
   }
 
   return (
     <main className="path-page page-width tone-classroom">
-      <RouteHeading tone="classroom" eyebrow="LA’IB CLASSROOM" title="اجعل الدرس لحظة لا تُنسى." description="تجربة واحدة، يشارك فيها الصف كله. أنت تقود، والفضول يصنع الباقي." />
+      <RouteHeading tone="classroom" eyebrow="LA’IB CLASSROOM" title="اجعل الدرس لحظة لا تُنسى" description="تجربة واحدة، يشارك فيها الصف كله، أنت تقود، والفضول يصنع الباقي" />
       {mode === 'config' ? (
         <div className="configuration">
           <form className="config-main" onSubmit={event => { event.preventDefault(); void generateExperience(); }}>
@@ -83,13 +83,13 @@ export function ClassroomScreen() {
                 </select>
               </div>
             </div>
-            <p className="small-note">سيستخدم المحرك المادة والدرس والمرحلة والوقت لإنشاء تجربة تعليمية مخصصة.</p>
+            <p className="small-note">سيستخدم المحرك المادة والدرس والمرحلة والوقت لإنشاء تجربة تعليمية مخصصة</p>
             <button className="button button-primary" type="submit">أنشئ تجربتي التعليمية <Sparkles size={18} /></button>
           </form>
           <aside className="config-aside">
             <AtomArt />
             <span className="eyebrow" dir="ltr">LESSONS COME TO LIFE.</span>
-            <h3>لا تشرح الفكرة فقط.<br />دعهم يعيشونها.</h3>
+            <h3>لا تشرح الفكرة فقط<br />دعهم يعيشونها</h3>
             <p><Monitor size={17} /> جاهز للشاشة والسبورة الذكية</p>
             <p><Users size={17} /> مشاركة جماعية دون هواتف</p>
             <DemoLabel />

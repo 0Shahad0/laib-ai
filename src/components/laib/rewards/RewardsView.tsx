@@ -227,12 +227,12 @@ export function RewardsView({ points }: RewardsViewProps) {
                   {points >= selectedReward.pointsRequired ? (
                     <span className="inline-flex items-center gap-1.5 font-semibold text-move">
                       <CheckCircle2 className="h-4 w-4" />
-                      رصيدك الحالي يؤهلك لهذه المكافأة المقترحة.
+                      رصيدك الحالي يؤهلك لهذه المكافأة المقترحة
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 text-muted-foreground">
                       <Lock className="h-4 w-4" />
-                      تحتاج إلى {selectedReward.pointsRequired - points} نقطة إضافية لفتحها.
+                      تحتاج إلى {selectedReward.pointsRequired - points} نقطة إضافية لفتحها
                     </span>
                   )}
                 </div>

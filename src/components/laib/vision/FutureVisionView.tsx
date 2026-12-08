@@ -84,7 +84,7 @@ export function FutureVisionView() {
             </div>
 
             <p className="mt-3 text-xs text-muted-foreground">
-              باقات اشتراك مقترحة مصمّمة حسب احتياج كل فئة دون تعقيد.
+              باقات اشتراك مقترحة مصمّمة حسب احتياج كل فئة دون تعقيد
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2">
@@ -120,7 +120,7 @@ export function FutureVisionView() {
             </div>
 
             <p className="mt-3 text-xs text-muted-foreground">
-              رؤى مجمّعة ومجهولة الهوية لدعم القرار وتطوير البرامج.
+              رؤى مجمّعة ومجهولة الهوية لدعم القرار وتطوير البرامج
             </p>
 
             <div className="mt-3 grid grid-cols-2 gap-2">
@@ -146,7 +146,7 @@ export function FutureVisionView() {
 
           <div className="mt-4 flex items-center gap-2 rounded-xl border border-classroom/30 bg-classroom/8 px-3 py-2 text-[11px] text-foreground/90">
             <ShieldCheck className="h-4 w-4 shrink-0 text-classroom" />
-            <span>تتطلب التحليلات موافقة صريحة وحماية كاملة للخصوصية.</span>
+            <span>تتطلب التحليلات موافقة صريحة وحماية كاملة للخصوصية</span>
           </div>
         </div>
       </div>
