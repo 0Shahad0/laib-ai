@@ -13,23 +13,23 @@ import {
 } from "lucide-react";
 
 const PROBLEM_CARDS = [
- {icon:UsersRound,accent:'text-sky-400 bg-sky-400/10 border-sky-400/30',title:'جمعات تحتاج تفاعلاً أكثر.',tag:'التواصل الاجتماعي'},
+ {icon:UsersRound,accent:'text-sky-400 bg-sky-400/10 border-sky-400/30',title:'صعوبة إيجاد منافسات تناسب مختلف الأعمار والاهتمامات',tag:'التواصل الاجتماعي'},
   {
     icon: Activity,
     accent: "text-move bg-move/15 border-move/30",
-    title: "روتين طويل وقلة حركة.",
+    title: "روتين العمل وقلة الحركة",
     tag: "الحركة",
   },
   {
     icon: BookOpen,
     accent: "text-classroom bg-classroom/15 border-classroom/30",
-    title: "تعلّم يعتمد على التلقين.",
+    title: "دروس تقليدية تحدّ من مشاركة الطلاب",
     tag: "التعلّم",
   },
   {
     icon: MapPin,
     accent: "text-explore bg-explore/15 border-explore/30",
-    title: "أماكن غنية وتجارب اكتشاف محدودة.",
+    title: "زيارات ثقافية تفتقر للتفاعل",
     tag: "الاستكشاف",
   },
 ];
@@ -43,10 +43,10 @@ const ARCHITECTURE_STEPS = [
 ];
 
 const EXPECTED_IMPACT = [
-  { icon: Activity, label: "حركة أكثر.", accent: "text-move bg-move/15" },
-  { icon: BookOpen, label: "تعلّم تفاعلي.", accent: "text-classroom bg-classroom/15" },
-  { icon: Compass, label: "اكتشاف ثقافي.", accent: "text-explore bg-explore/15" },
-  { icon: Flame, label: "دافع للاستمرار.", accent: "text-move bg-move/15" },
+  { icon: Activity, label: "حركة أكثر", accent: "text-move bg-move/15" },
+  { icon: BookOpen, label: "تعلّم تفاعلي", accent: "text-classroom bg-classroom/15" },
+  { icon: Compass, label: "اكتشاف ثقافي", accent: "text-explore bg-explore/15" },
+  { icon: UsersRound, label: "تفاعل اجتماعي", accent: "text-move bg-move/15" },
 ];
 
 export function AboutView() {
@@ -55,13 +55,13 @@ export function AboutView() {
       {/* Problem Statement */}
       <div className="space-y-6 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-semibold text-muted-foreground">
-          التحدي
+          عن لَعِب · LA’IB AI
         </span>
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          محتوى كثير. <span className="text-move">مشاركة أقل.</span>
+          ألعاب مخصصة <span className="text-move">بالذكاء الاصطناعي</span>
         </h1>
 
-        <div className="grid gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mx-auto max-w-3xl text-base leading-loose text-muted-foreground">لَعِب منصة سعودية تحوّل الروتين اليومي والدروس والمواقع الثقافية والجمعات الاجتماعية إلى تجارب لعب تفاعلية، عبر محرك ذكاء اصطناعي يولّد تحديات تناسب اهتمام المستخدم وعمره وسياق تجربته</p><h2 className="text-2xl font-bold">ما التحديات التي نعالجها؟</h2><div className="grid gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-4">
           {PROBLEM_CARDS.map((card) => {
             const Icon = card.icon;
             return (
@@ -85,10 +85,11 @@ export function AboutView() {
         <div className="text-center">
           <span className="text-xs font-semibold text-move">الحل · LA&apos;IB ENGINE</span>
           <h2 className="mt-1.5 text-2xl font-bold text-foreground sm:text-4xl">
-            محرك ذكي واحد. <span className="text-move">ثلاثة عوالم للتجربة.</span>
+            محرك ذكي واحد <span className="text-move">لأربعة مسارات</span>
           </h2>
         </div>
 
+        <p className="text-center text-sm text-muted-foreground">يحدد المستخدم نوع التجربة وتفضيلاته، ثم يولّد OpenAI محتوى التحديات ويحوّله محرك لَعِب إلى أنشطة قابلة للعب مع نتائج ونقاط حسب الأداء</p>
         {/* Visual Architecture Diagram */}
         <div className="flex flex-col items-stretch justify-between gap-2.5 lg:flex-row lg:items-center">
           {ARCHITECTURE_STEPS.map((step, index) => {
@@ -111,19 +112,20 @@ export function AboutView() {
         </div>
 
         {/* Three Experience Worlds */}
-        <div className="grid gap-3 pt-1 sm:grid-cols-3">
+        <div className="grid gap-3 pt-1 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl border border-move/35 bg-move/8 px-4 py-3 text-center">
             <div className="font-display text-sm font-bold text-move">LA&apos;IB Move</div>
-            <div className="mt-0.5 text-xs text-muted-foreground">حرّك يومك وتحدّ ذكاءك</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">للموظفين والأفراد: استراحات حركية وألغاز وتحديات رياضية</div>
           </div>
           <div className="rounded-xl border border-classroom/35 bg-classroom/8 px-4 py-3 text-center">
             <div className="font-display text-sm font-bold text-classroom">LA&apos;IB Classroom</div>
-            <div className="mt-0.5 text-xs text-muted-foreground">تعلّم بالتجربة</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">للمعلمين والطلاب: تحويل الدروس إلى ألعاب صفية</div>
           </div>
           <div className="rounded-xl border border-explore/35 bg-explore/8 px-4 py-3 text-center">
             <div className="font-display text-sm font-bold text-explore">LA&apos;IB Explore</div>
-            <div className="mt-0.5 text-xs text-muted-foreground">اكتشف الحكاية</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">للزوار والسياح: مغامرات ثقافية في معالم حائل</div>
           </div>
+          <div className="rounded-xl border border-sky-400/35 bg-sky-400/10 px-4 py-3 text-center"><div className="font-display text-sm font-bold text-sky-400">LA&apos;IB Together</div><div className="mt-0.5 text-xs text-muted-foreground">للأصدقاء والعائلات: منافسات فرق مخصصة على شاشة واحدة</div></div>
         </div>
       </div>
 
