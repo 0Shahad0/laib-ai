@@ -1,4 +1,4 @@
-import { BrainCircuit, MoveUpRight, Sparkles, Orbit, Compass } from 'lucide-react';
+import { BrainCircuit, MoveUpRight, Sparkles, Orbit, Compass, UsersRound, Zap, Star } from 'lucide-react';
 
 export function Brand({ small = false }: { small?: boolean }) {
   return <span className={`brand ${small ? 'brand-small' : ''}`} dir="ltr"><span className="brand-mark">لَعِب<span className="brand-dot" /></span><span className="brand-name">LA’IB <b>AI</b></span></span>;
@@ -14,4 +14,8 @@ export function ChestArt({ opened = false }: { opened?: boolean }) {
 }
 export function EngineArt() {
   return <div className="engine-art" aria-label="محرك تجربة واحد يربط الحركة والتعلّم والاستكشاف"><div className="orbit-line orbit-outer"/><div className="orbit-line orbit-inner"/><div className="engine-floor"/><div className="engine-center"><div className="engine-cube"><BrainCircuit size={55} strokeWidth={1.3}/><span>LA’IB ENGINE</span></div><div className="engine-platform"/></div><div className="world-tag world-move"><span className="world-icon"><Orbit/></span><div dir="ltr">LA’IB Move<small dir="rtl">حرّك يومك</small></div><span className="world-status"/></div><div className="world-tag world-class"><span className="world-icon"><Sparkles/></span><div dir="ltr">LA’IB Classroom<small dir="rtl">تعلّم بالتجربة</small></div><span className="world-status"/></div><div className="world-tag world-explore"><span className="world-icon"><Compass/></span><div dir="ltr">LA’IB Explore<small dir="rtl">اكتشف الحكاية</small></div><span className="world-status"/></div><span className="art-coordinate coord-one">01 / EXPERIENCE ENGINE</span><span className="art-coordinate coord-two">ONE ENGINE. INFINITE POSSIBILITIES.</span><span className="engine-spark">✦</span></div>;
+}
+
+export function TogetherArt() {
+  return <div className="together-art" aria-hidden="true"><div className="together-art-ring"/><span className="together-art-main"><UsersRound/></span><span className="together-art-mini mini-one"><Zap/></span><span className="together-art-mini mini-two"><Star/></span><span className="together-art-spark">✦</span></div>;
 }
