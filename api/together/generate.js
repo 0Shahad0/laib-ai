@@ -1,0 +1,1 @@
+import {handleTogether} from '../../server/ai/together.service.js'; export default function handler(req,res){return handleTogether(req,res,process.env)}
