@@ -1,3 +1,4 @@
+import {handleTogether} from './ai/together.service.js';
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -12,6 +13,7 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 app.use("/api/experiences", experienceRoutes);
+app.all("/api/together/generate",(req,res)=>handleTogether(req,res,process.env));
 
 app.get("/api/health", (req, res) => {
   res.json({

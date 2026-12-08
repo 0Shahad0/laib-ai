@@ -1,5 +1,5 @@
 import {
-  Activity,
+  Activity, UsersRound,
   BookOpen,
   Compass,
   Cpu,
@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 const PROBLEM_CARDS = [
+ {icon:UsersRound,accent:'text-sky-400 bg-sky-400/10 border-sky-400/30',title:'جمعات تحتاج تفاعلاً أكثر.',tag:'التواصل الاجتماعي'},
   {
     icon: Activity,
     accent: "text-move bg-move/15 border-move/30",
@@ -60,7 +61,7 @@ export function AboutView() {
           محتوى كثير. <span className="text-move">مشاركة أقل.</span>
         </h1>
 
-        <div className="grid gap-4 pt-2 sm:grid-cols-3">
+        <div className="grid gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-4">
           {PROBLEM_CARDS.map((card) => {
             const Icon = card.icon;
             return (

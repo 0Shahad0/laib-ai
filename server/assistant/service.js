@@ -4,6 +4,7 @@ import { generateOpenAIChatResponse } from "../ai/openai.js";
 const limits = new Map();
 
 const contextFields = {
+  together: ["mode","teams","participants","duration","interest"],
   move: ["mode", "interest", "duration", "difficulty"],
   activity: ["status", "stage", "total", "remainingSeconds", "duration", "completedCount", "activity"],
   classroom: ["mode", "subject", "grade", "minutes"],
@@ -15,6 +16,7 @@ const contextFields = {
 };
 
 const routeSlots = {
+  "/together": ["together"],
   "/move": ["move", "activity", "game", "football"],
   "/classroom": ["classroom", "game"],
   "/explore": ["explore", "game", "chest", "ar"],
@@ -47,7 +49,7 @@ function cleanContext(raw, route) {
   return result;
 }
 
-const paths = new Set(["/", "/move", "/classroom", "/explore", "/about", "/future", "/rewards", "/team"]);
+const paths = new Set(["/", "/move", "/classroom", "/explore", "/about", "/future", "/rewards", "/team", "/together", "/support"]);
 
 export async function assistantReply(body, env, client = "unknown") {
   if (!env.OPENAI_API_KEY) {
