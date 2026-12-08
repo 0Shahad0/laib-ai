@@ -4,7 +4,7 @@ import { generateOpenAIChatResponse } from "../ai/openai.js";
 const limits = new Map();
 
 const contextFields = {
-  together: ["mode","teams","participants","duration","interest"],
+  together: ["mode","teams","participants","duration","interest","age"],
   move: ["mode", "interest", "duration", "difficulty"],
   activity: ["status", "stage", "total", "remainingSeconds", "duration", "completedCount", "activity"],
   classroom: ["mode", "subject", "grade", "minutes"],

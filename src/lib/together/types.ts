@@ -1,5 +1,5 @@
 export type InterestId = "general" | "puzzles" | "sports" | "saudi" | "fun" | "mixed";
-export type AgeGroup = "kids" | "adults" | "all";
+export type AgeGroup = "kids" | "teens" | "adults" | "all";
 export type Difficulty = "easy" | "medium" | "hard";
 export type DurationMinutes = 5 | 10 | 15 | 20;
 
