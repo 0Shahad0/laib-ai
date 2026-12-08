@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { Award, CheckCircle2, HeartHandshake, Info, Lock, Sparkles, Unlock, ChevronDown, Building2 } from "lucide-react";
+import { Award, CheckCircle2, Info, Lock, Sparkles, Unlock, ChevronDown, Building2 } from "lucide-react";
 import {
   ACHIEVEMENT_BADGES,
   LEVEL_TIERS,
   REWARDS_DISCLAIMER,
-  SOCIAL_IMPACT_PARTNER,
   SPONSOR_REWARDS,
   calculateLevelProgress,
   type SponsorReward,
@@ -139,20 +138,6 @@ export function RewardsView({ points }: RewardsViewProps) {
               </button>})}
             </div>
           </article>})}
-        </div>
-      </div>
-
-      {/* Social Impact Partner */}
-      <div className="laib-panel flex flex-col gap-4 border-classroom/35 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-classroom/15 text-classroom">
-            <img src={partnerLogos[SOCIAL_IMPACT_PARTNER.name]} alt="" className="h-9 w-9 object-contain"/>
-          </div>
-          <div>
-            <span className="text-xs font-semibold text-classroom">{SOCIAL_IMPACT_PARTNER.role}</span>
-            <h3 className="text-base font-bold text-foreground">{SOCIAL_IMPACT_PARTNER.name}</h3>
-            <p className="mt-1 text-xs text-muted-foreground">{SOCIAL_IMPACT_PARTNER.summary}</p>
-          </div>
         </div>
       </div>
 
