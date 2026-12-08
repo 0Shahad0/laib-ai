@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Award, CheckCircle2, HeartHandshake, Info, Lock, Sparkles, Unlock } from "lucide-react";
+import { Award, CheckCircle2, HeartHandshake, Info, Lock, Sparkles, Unlock, ChevronDown, Building2 } from "lucide-react";
 import {
   ACHIEVEMENT_BADGES,
   LEVEL_TIERS,
@@ -9,6 +9,7 @@ import {
   calculateLevelProgress,
   type SponsorReward,
 } from "../../../data/rewards-data";
+import {partnerLogos} from "../../../data/partner-logos";
 import { Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle } from "./RewardDialog";
 
 export interface RewardsViewProps {
@@ -16,6 +17,8 @@ export interface RewardsViewProps {
 }
 
 export function RewardsView({ points }: RewardsViewProps) {
+  const [expanded,setExpanded]=useState<string[]>([]);
+  const groups=Array.from(new Set(SPONSOR_REWARDS.map(r=>r.sponsor))).map(name=>({name,rewards:SPONSOR_REWARDS.filter(r=>r.sponsor===name).sort((a,b)=>a.pointsRequired-b.pointsRequired)}));
   const [selectedReward, setSelectedReward] = useState<SponsorReward | null>(null);
   const { currentLevel, nextLevel, progressPercent, pointsToNext } = calculateLevelProgress(points);
 
@@ -120,56 +123,22 @@ export function RewardsView({ points }: RewardsViewProps) {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-bold text-foreground">مكافآت الشركاء المقترحة</h2>
-          <span className="text-xs text-muted-foreground">اضغط على أي مكافأة لعرض التفاصيل</span>
+          <span className="text-xs text-muted-foreground">اختر شريكًا لعرض خدماته والنقاط المطلوبة</span>
         </div>
 
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {SPONSOR_REWARDS.map((reward) => {
-            const unlocked = points >= reward.pointsRequired;
-            return (
-              <button
-                key={reward.id}
-                type="button"
-                onClick={() => setSelectedReward(reward)}
-                className={`group flex flex-col justify-between rounded-2xl border p-5 text-right transition-all ${
-                  unlocked
-                    ? "border-move/40 bg-surface hover:border-move"
-                    : "border-border bg-surface/65 hover:border-border/90"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-explore">
-                      {reward.sponsor}
-                      {reward.sponsorTag ? ` · ${reward.sponsorTag}` : ""}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                        unlocked
-                          ? "bg-move/15 text-move"
-                          : "bg-background text-muted-foreground"
-                      }`}
-                    >
-                      {unlocked ? <Unlock className="h-3 w-3" /> : <Lock className="h-3 w-3" />}
-                      {unlocked ? "متاحة" : "مقفلة"}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 text-base font-bold text-foreground">{reward.title}</h3>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-border/70 pt-3">
-                  <span className="font-display text-sm font-bold text-move">
-                    {reward.pointsRequired} نقطة
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground group-hover:text-foreground">
-                    <Info className="h-3.5 w-3.5" />
-                    التفاصيل
-                  </span>
-                </div>
-              </button>
-            );
-          })}
+        <div className="partner-grid">
+          {groups.map(({name,rewards})=>{const open=expanded.includes(name);const logo=partnerLogos[name];const id="partner-"+rewards[0].id;return <article className="partner-card" key={name}>
+            <button type="button" className="partner-toggle" aria-expanded={open} aria-controls={id} onClick={()=>setExpanded(old=>open?old.filter(n=>n!==name):[...old,name])}>
+              <div className="partner-logo-wrap">{logo?<img src={logo} alt={name}/>:<Building2 size={44} aria-hidden="true"/>}</div>
+              <h3>{name}</h3><span className="partner-toggle-caption">عرض الخدمات <ChevronDown size={16} className={open?"is-open":""}/></span>
+            </button>
+            <div id={id} hidden={!open} className="partner-services">
+              {rewards.map(reward=>{const unlocked=points>=reward.pointsRequired;return <button type="button" className="partner-service" key={reward.id} onClick={()=>setSelectedReward(reward)}>
+                <span className="partner-service-title">{reward.title}</span><span className="partner-service-points">{reward.pointsRequired} نقطة</span>
+                <span className={unlocked?"partner-eligible":"partner-locked"}>{unlocked?<Unlock size={13}/>:<Lock size={13}/>} {unlocked?"مؤهل بالنقاط":"مقفلة"}</span><span className="partner-details"><Info size={13}/> التفاصيل</span>
+              </button>})}
+            </div>
+          </article>})}
         </div>
       </div>
 
@@ -177,7 +146,7 @@ export function RewardsView({ points }: RewardsViewProps) {
       <div className="laib-panel flex flex-col gap-4 border-classroom/35 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3.5">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-classroom/15 text-classroom">
-            <HeartHandshake className="h-5 w-5" />
+            <img src={partnerLogos[SOCIAL_IMPACT_PARTNER.name]} alt="" className="h-9 w-9 object-contain"/>
           </div>
           <div>
             <span className="text-xs font-semibold text-classroom">{SOCIAL_IMPACT_PARTNER.role}</span>
